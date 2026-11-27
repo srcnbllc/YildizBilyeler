@@ -1,0 +1,38 @@
+{
+  "design_system": "Yildiz Bilyeler Toy-Mecha Design System v6.0",
+  "target_audience": "Ages 5-15 (COPPA, GDPR-K, Google Play Families, Apple Kids Category)",
+  "architecture": {
+    "ui_layer": "2D / 2.5D Fixed Screen-Space Coordinates (Decoupled from 3D Camera)",
+    "world_layer": "3D Perspective Ring Canvas (#arena-canvas) + 4D Cinematic Camera Shake, Lighting & Haptics"
+  },
+  "color_tokens": {
+    "primary": {
+      "blue": "#159FE8",
+      "red": "#FF573D",
+      "yellow": "#FFD43B",
+      "green": "#63D957",
+      "purple": "#A96BEB",
+      "cyan": "#24D4CF",
+      "orange": "#FF9C38",
+      "white": "#F5F7FF"
+    },
+    "surface": {
+      "navy_ink": "#11233D",
+      "panel_blue": "#203D60",
+      "ice_surface": "#EAF5FF",
+      "reward_gold": "#FFC857"
+    },
+    "referee": {
+      "stripe_light": "#F5F7FF",
+      "stripe_dark": "#11233D",
+      "whistle_gold": "#FFD43B",
+      "bowtie_red": "#FF573D",
+      "visor_green": "#63D957"
+    }
+  },
+  "typography": {
+    "font_family": "'Fredoka', 'Lilita One', 'Nunito', 'Segoe UI Rounded', 'Arial Rounded MT Bold', sans-serif",
+    "outline_width_px": 3,
+    "min_touch_target_px": 48
+  }
+}

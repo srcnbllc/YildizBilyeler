@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#159FE8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>Yıldız Bilyeler: Büyük Turnuva | Star Marbles: Toy League 3D Mecha Edition</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ==================== SCREEN 1–5: ANA HUB EKRANI (3 SÜTUNLU TOY-MECHA TASARIM SİSTEMİ v5.0) ==================== -->
+  <div id="app-shell">
+    <!-- ÜST BAR (SPRINT 2: ANA MENÜ KISAYOLLARI, HIZLI OYNA, GÜNLÜK ÖDÜL & PARA BİRİMLERİ) -->
+    <header class="top-header-bar">
+      <div class="header-left">
+        <button id="btn-open-story" class="btn-purple-pill" onclick="window.openStoryComicModal()">
+          <span>📖</span>
+          <span data-i18n="UI_BACK">Hikaye</span>
+        </button>
+        <h1 class="header-game-title cartoon-title" id="header-main-title" data-i18n="UI_GAME_TITLE">Yıldız Bilyeler: Büyük Turnuva</h1>
+
+        <!-- SPRINT 2: ROBOTLAR / TURNUVALAR / MAĞAZA HIZLI KISAYOL SEKMELERİ -->
+        <div class="hub-quick-nav-pills">
+          <button class="hub-nav-shortcut" onclick="window.focusHubPanel('heroes')" title="Robot Seçimi & Atölye">🤖 Robotlar</button>
+          <button class="hub-nav-shortcut active" onclick="window.focusHubPanel('tournaments')" title="Turnuva Bölümleri">🏆 Turnuva</button>
+          <button class="hub-nav-shortcut" onclick="window.focusHubPanel('shop')" title="Oyuncak Mağazası">🎪 Mağaza</button>
+        </div>
+
+        <button id="btn-lang-toggle" class="btn-blue-pill" onclick="window.toggleLanguage()" title="Dil Değiştir / Switch Language">
+          🌐 <span id="lang-badge-text">TR</span>
+        </button>
+        <button id="btn-sound-toggle" class="btn-blue-pill" onclick="window.toggleAudioMute()" title="Ses / Audio">
+          🔊
+        </button>
+        <button id="btn-open-settings" class="btn-blue-pill" onclick="window.openSettingsModal()" title="Ayarlar / Settings">
+          ⚙️
+        </button>
+      </div>
+
+      <div class="header-right">
+        <!-- ALTIN SAYACI (2450) -->
+        <div class="currency-pill">
+          <div class="currency-icon coin-badge">★</div>
+          <span id="hud-coins" class="currency-val">2450</span>
+          <button class="currency-plus" onclick="window.requestDailyBonusCoins()" title="Bonus Altın">+</button>
+        </div>
+
+        <!-- ELMAS SAYACI (120) -->
+        <div class="currency-pill">
+          <div class="currency-icon gem-badge">💎</div>
+          <span id="hud-gems" class="currency-val">120</span>
+          <button class="currency-plus" onclick="window.openParentalProtectedAction('gem_pack')" title="Elmas Paketi">+</button>
+        </div>
+
+        <!-- GÜNLÜK ÖDÜL ALANI -->
+        <button id="btn-daily-gifts" class="btn-gold-gifts" onclick="window.openDailyGiftModal()">
+          🎁 <span data-i18n="UI_GIFTS">HEDİYELER</span>
+        </button>
+
+        <!-- BELİRGİN HIZLI OYNA BUTONU -->
+        <button id="btn-quick-play-main" class="btn-play-tour active-pulse" style="padding:6px 14px; font-size:13.5px;" onclick="window.startActiveTournamentQuickPlay()">
+          🥊 <span data-i18n="UI_PLAY">Oyna</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 3 SÜTUNLU ANA GÖVDE -->
+    <main class="hub-grid">
+      <!-- SOL PANEL: KAHRAMANLAR (SCREEN 2) + ROBOT ATÖLYESİ (SCREEN 5) -->
+      <section class="heroes-panel" aria-label="Kahramanlar ve Robot Atölyesi">
+        <h2 class="panel-header-title cartoon-title" data-i18n="UI_HEROES">KAHRAMANLAR</h2>
+        <div id="heroes-list-container" style="display:flex; flex-direction:column; gap:8px;">
+          <!-- JS tarafından 3 Kahraman Kartı (Mavi Fırtına, Ateş Yumruk, Prizma) ve Robot Atölyesi oluşturulur -->
+        </div>
+      </section>
+
+      <!-- ORTA PANEL: TURNUVALAR (SCREEN 3 - 10 BÖLÜMLÜ STADYUM HARİTASI) -->
+      <section class="tournaments-panel" aria-label="Turnuvalar">
+        <h2 class="panel-header-title cartoon-title" data-i18n="UI_TOURNAMENTS">TURNUVALAR</h2>
+        <div class="map-scroll-viewport">
+          <div id="tournaments-road-container" class="tournament-road-list">
+            <!-- JS tarafından 10 Turnuva Stadyumu dinamik olarak oluşturulur -->
+          </div>
+        </div>
+      </section>
+
+      <!-- SAĞ PANEL: MAĞAZA & EBEVEYN KAPISI (SCREEN 4) -->
+      <div class="shop-outer-col">
+        <section class="toy-shop-panel" aria-label="Mağaza">
+          <div class="shop-awning-roof">
+            <h2 class="panel-header-title cartoon-title" data-i18n="UI_TOY_SHOP">MAĞAZA</h2>
+          </div>
+
+          <div class="shop-body">
+            <!-- GÜÇ PARÇALARI (Net Kategori Ayrımı, Sahiplik Seviyesi ve Açık Bilgilendirme!) -->
+            <div class="shop-section-title" data-i18n="UI_SPECIAL_PARTS">⚙️ GÜÇ &amp; ZIRH PARÇALARI</div>
+            <div class="shop-items-grid">
+              <!-- Ateş Namlusu (150 Altın) -->
+              <div class="shop-item-card gold-card" id="shop-card-fast-launcher" onclick="window.buyShopItem('part_fast_launcher', 150)">
+                <span class="shop-category-tag">GÜÇ</span>
+                <span class="shop-bonus-badge">+10💥 Güç</span>
+                <img src="assets/sprites/shop_flame_nozzle.png" alt="Ateş Namlusu" style="width:100%; height:52px; object-fit:contain; border-radius:8px; margin-top:10px;" />
+                <div class="shop-item-name">Ateş Namlusu</div>
+                <span class="shop-owned-pill" id="owned-part_fast_launcher">Sahip: Sv.1 • Hız &amp; Hasar</span>
+                <button class="btn-buy-gold" onclick="event.stopPropagation(); window.buyShopItem('part_fast_launcher', 150)">
+                  <span>★</span> <span>150</span>
+                </button>
+              </div>
+
+              <!-- Zırhlı Ayak (150 Altın) -->
+              <div class="shop-item-card steel-card" id="shop-card-balance-legs" onclick="window.buyShopItem('part_balance_legs', 150)">
+                <span class="shop-category-tag">ZIRH</span>
+                <span class="shop-bonus-badge">+25🛡️ Zırh</span>
+                <img src="assets/sprites/shop_armored_boot.png" alt="Zırhlı Ayak" style="width:100%; height:52px; object-fit:contain; border-radius:8px; margin-top:10px;" />
+                <div class="shop-item-name">Zırhlı Ayak</div>
+                <span class="shop-owned-pill" id="owned-part_balance_legs">Sahip: Sv.1 • Denge &amp; HP</span>
+                <button class="btn-buy-gold" onclick="event.stopPropagation(); window.buyShopItem('part_balance_legs', 150)">
+                  <span>★</span> <span>150</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- KOZMETİK & ÖZEL EFEKTLİ BİLYE PAKETLERİ -->
+            <div class="shop-section-title" data-i18n="UI_STAR_MARBLES">✨ KOZMETİK &amp; BİLYE PAKETLERİ</div>
+            <div class="shop-items-grid">
+              <!-- Işıklı Alev Küresi Kesesi (500) -->
+              <div class="shop-item-card purple-card" id="shop-card-marble-star" onclick="window.buyShopItem('marble_star_pack', 500)">
+                <span class="shop-category-tag">EFEKT</span>
+                <span class="shop-bonus-badge">+12💥 Alev</span>
+                <img src="assets/sprites/shop_marble_pouch1.png" alt="Bilye Paketi 1" style="width:100%; height:48px; object-fit:contain; border-radius:8px; margin-top:10px;" />
+                <div class="shop-item-name">Alev Küresi</div>
+                <span class="shop-owned-pill" id="owned-marble_star_pack">Sahip: 1 • Alev İzi</span>
+                <button class="btn-buy-gold" onclick="event.stopPropagation(); window.buyShopItem('marble_star_pack', 500)">
+                  <span>★</span> <span id="price-marble-star">500</span>
+                </button>
+              </div>
+
+              <!-- Prizma Süper Küre Kesesi (500) -->
+              <div class="shop-item-card purple-card" id="shop-card-marble-rainbow" onclick="window.buyShopItem('marble_rainbow_pack', 500)">
+                <span class="shop-category-tag">KOZMETİK</span>
+                <span class="shop-bonus-badge">+15💥 Prizma</span>
+                <img src="assets/sprites/shop_marble_pouch2.png" alt="Bilye Paketi 2" style="width:100%; height:48px; object-fit:contain; border-radius:8px; margin-top:10px;" />
+                <div class="shop-item-name">Prizma Küre</div>
+                <span class="shop-owned-pill" id="owned-marble_rainbow_pack">Sahip: 0 • Gökkuşağı</span>
+                <button class="btn-buy-gold" onclick="event.stopPropagation(); window.buyShopItem('marble_rainbow_pack', 500)">
+                  <span>★</span> <span id="price-marble-rainbow">500</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- ALT SATIR: ALTIN SANDIK / REKLAMSIZ + ÇAKIŞMAYAN EBEVEYN KAPISI ROZETİ -->
+            <div class="shop-footer-dock">
+              <div class="treasure-noads-banner" id="btn-treasure-noads" onclick="window.openParentalProtectedAction('no_ads_bundle')">
+                <img src="assets/sprites/shop_gold_chest.png" alt="Altın Sandık" style="width:44px; height:40px; object-fit:contain; border-radius:8px; flex-shrink:0;" />
+                <div style="flex:1;">
+                  <div style="font-size:11.5px; font-weight:900; color:#F5F7FF; text-shadow:1.5px 1.5px 0 #11233D;" data-i18n="UI_NO_ADS">
+                    Altın Sandık veya
+                  </div>
+                  <span class="noads-pink-ribbon">REKLAMSIZ</span>
+                </div>
+              </div>
+
+              <button id="btn-parental-gate-main" class="btn-parental-circle" onclick="window.openParentalProtectedAction('parent_dashboard')" title="COPPA Ebeveyn Kapısı">
+                <span style="font-size:17px;">🔒</span>
+                <span class="parental-circle-text" data-i18n="UI_PARENTAL_GATE">EBEVEYN<br/>KAPISI</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== 1. KAHRAMANLAR VE ROBOT MECHA HİKAYESİ MODALI ==================== -->
+  <div id="modal-story-comic" class="modal-backdrop">
+    <div class="modal-card">
+      <div style="display:flex; align-items:center; justify-content:space-between;">
+        <h2 class="cartoon-title" id="comic-modal-title">🤖 Oyuncak Diyarı: Göbek Çekirdekli Mecha Robotlar</h2>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-blue-pill" onclick="window.narrateStoryAloud()">🔊 Sesli Dinle</button>
+          <button id="btn-skip-comic" class="btn-red-pill" onclick="window.closeStoryComicModal()">Kapat ✖</button>
+        </div>
+      </div>
+
+      <div class="comic-panels-grid" id="comic-panels-wrapper">
+        <div class="comic-frame">
+          <div class="comic-badge">🕛</div>
+          <div class="comic-text">
+            <strong>1. Gece Yarısı Oyuncak Diyarı:</strong> Saat 12'yi vurduğunda çocuk odasındaki masalar dev 3D turnuva stadyumlarına, oyuncak robotlar ise canlı ring şampiyonlarına dönüşür!
+          </div>
+        </div>
+        <div class="comic-frame">
+          <div class="comic-badge">🌑</div>
+          <div class="comic-text">
+            <strong>2. Gölge Koleksiyoncusu'nun Otobotları:</strong> Huysuz Gölge Koleksiyoncusu, yedi renkli Yıldız Çekirdeklerini 10 farklı turnuva ringindeki Otobot şampiyonlarına teslim eder.
+          </div>
+        </div>
+        <div class="comic-frame">
+          <div class="comic-badge">🤖</div>
+          <div class="comic-text">
+            <strong>3. Mavi Fırtına (Can) &amp; Ateş Yumruk (Efe):</strong> Genç mucitler Can ve Efe, bilyeleri göbek çekirdeğinde <em>ışıklı enerji kürelerine</em> dönüştürüp ateşleyen zırhlı <strong>Mecha-Robotlarıyla</strong> ringe çıkar!
+          </div>
+        </div>
+        <div class="comic-frame">
+          <div class="comic-badge">💎</div>
+          <div class="comic-text">
+            <strong>4. Gizemli 3. Kahraman Prizma:</strong> 5. Bölümdeki Volkan Ringini geçenler, göbek çekirdeğinden aynı anda 3 prizmatik enerji küresi fırlatan efsanevi <strong>Prizma Mecha</strong> ile güçlerini birleştirir!
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div id="hero-lore-spotlight" style="font-size:13px; font-weight:800; color:#FFD43B;">
+          Seçili Pilot &amp; Robot: Mavi Fırtına (Can) — Göbek Çekirdeği: Mavi Plazma Alevi
+        </div>
+        <button class="btn-play-tour active-pulse" onclick="window.closeStoryComicModal()">
+          Arenaya Hazır Ol! 🚀
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. EBEVEYN KAPISI (PARENTAL GATE) ==================== -->
+  <div id="modal-parental-gate" class="modal-backdrop">
+    <div class="modal-card" style="max-width:460px; text-align:center;">
+      <div style="display:flex; align-items:center; justify-content:space-between;">
+        <h2 class="cartoon-title" data-i18n="UI_PARENTAL_GATE">🔒 EBEVEYN KAPISI</h2>
+        <button class="btn-red-pill" onclick="window.closeParentalGate()">✖</button>
+      </div>
+      <p style="font-size:13px; font-weight:800; color:#EAF5FF;">
+        COPPA, GDPR-K, Google Play Families &amp; Apple Kids Category güvenlik kuralları gereği bu işlem yalnızca ebeveyn doğrulamasıyla açılır.
+      </p>
+      <div style="background:#11233D; border:3px solid #24D4CF; border-radius:16px; padding:14px;">
+        <div id="parental-question-label" style="font-size:18px; font-weight:900; color:#FFD43B; margin-bottom:10px;">
+          Ebeveyn Doğrulaması: 7 x 6 kaçtır?
+        </div>
+        <input
+          id="parental-answer-input"
+          type="number"
+          inputmode="numeric"
+          placeholder="?"
+          style="width:130px; text-align:center; font-size:22px; font-weight:900; padding:8px; border-radius:12px; border:3px solid #11233D;"
+        />
+      </div>
+      <div style="display:flex; gap:10px; justify-content:center;">
+        <button class="btn-red-pill" onclick="window.closeParentalGate()">İptal / Cancel</button>
+        <button id="btn-verify-parental" class="btn-play-tour active-pulse" onclick="window.verifyParentalGateAnswer()">Doğrula / Verify ✔</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 3. GÜNLÜK HEDİYE SANDIĞI MODALI ==================== -->
+  <div id="modal-daily-gift" class="modal-backdrop">
+    <div class="modal-card" style="max-width:440px; text-align:center;">
+      <div style="display:flex; align-items:center; justify-content:space-between;">
+        <h2 class="cartoon-title">🎁 Oyuncak Diyarı Günlük Hediyesi</h2>
+        <button class="btn-red-pill" onclick="window.closeDailyGiftModal()">✖</button>
+      </div>
+      <div style="font-size:52px; margin:6px 0;">🧰✨</div>
+      <p style="font-size:14px; font-weight:800; color:#F5F7FF;">
+        Yıldız Çekirdekleri enerjisiyle dolu günlük sandığın hazır! İçinden <strong>+250 Altın</strong> ve <strong>+15 Elmas</strong> kazan!
+      </p>
+      <button id="btn-claim-daily-gift" class="btn-play-tour active-pulse" onclick="window.claimDailyGiftReward()">
+        Sandığı Aç (+250 ★ &amp; +15 💎)
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== 4. AYARLAR MODALI (SCREEN 10: SETTINGS) ==================== -->
+  <div id="modal-settings" class="modal-backdrop">
+    <div class="modal-card" style="max-width:500px;">
+      <div style="display:flex; align-items:center; justify-content:space-between;">
+        <h2 class="cartoon-title">⚙️ OYUN &amp; ARENA AYARLARI</h2>
+        <button class="btn-red-pill" onclick="window.closeSettingsModal()">Kapat ✖</button>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <button class="btn-blue-pill" style="padding:10px; justify-content:space-between;" onclick="window.toggleAudioMute()">
+          <span>🔊 Ses Efektleri</span>
+          <strong id="settings-audio-status" style="color:#FFD43B;">AÇIK</strong>
+        </button>
+
+        <button class="btn-blue-pill" style="padding:10px; justify-content:space-between;" onclick="window.toggleLanguage()">
+          <span>🌐 Oyun Dili</span>
+          <strong id="settings-lang-status" style="color:#FFD43B;">TÜRKÇE (TR)</strong>
+        </button>
+
+        <button class="btn-purple-pill" style="padding:10px; justify-content:space-between;" onclick="window.narrateStoryAloud()">
+          <span>🗣️ Sesli Anlatıcı</span>
+          <strong style="color:#FFD43B;">DİNLE</strong>
+        </button>
+
+        <button class="btn-gold-gifts" style="padding:10px; justify-content:space-between;" onclick="window.closeSettingsModal(); window.openParentalProtectedAction('parent_dashboard');">
+          <span>🔒 Ebeveyn Kapısı</span>
+          <strong>COPPA ✔</strong>
+        </button>
+      </div>
+
+      <div style="background:#11233D; border:2px solid #24D4CF; border-radius:14px; padding:10px; font-size:12px; color:#EAF5FF; line-height:1.45;">
+        <div>🛡️ <strong>Çocuk Güvenliği &amp; Gizlilik:</strong> Bu oyun 5–15 yaş grubu için COPPA, GDPR-K, Google Play Families ve Apple Kids Category kurallarına %100 uyumludur.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCREEN 6: 3D ROBOT ARENA VERSUS RING & CAMERA-INDEPENDENT HUD ==================== -->
+  <div id="arena-screen">
+    <!-- ÜST VERSUS FIGHTING HUD (Sol: Kahraman Pilot + HP/Zırh + Dinamik Özellikler, Orta: Raund & Skor & Süre, Sağ: Otobot Boss) -->
+    <div class="arena-hud-top">
+      <!-- Sol Üst: Seçili Kahraman Pilot Yüzü + Robot HP & Dinamik Özellik / Taraftar Duygu Rozetleri -->
+      <div class="hud-fighter-box" style="min-width:290px;">
+        <div id="arena-hero-badge" class="pilot-portrait-mini">
+          <img id="arena-player-face-img" src="assets/sprites/pilot_blue_avatar.png" alt="Pilot" style="width:100%; height:100%; object-fit:cover;" />
+        </div>
+        <div style="flex:1;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
+            <span id="arena-hero-name" style="font-size:13px; font-weight:900; color:#24D4CF;">Mavi Fırtına (Can)</span>
+            <span id="player-round-pips" style="font-size:12px; color:#FFD43B;">⚪⚪</span>
+          </div>
+          <div class="sp-bar-shell">
+            <div id="player-balance-bar" class="sp-bar-fill" style="width:100%;"></div>
+            <div id="player-castle-hp-text" class="sp-bar-label">HP 140 / 140</div>
+          </div>
+          <div id="player-live-stats-row" class="live-stats-strip">
+            <span id="stat-pill-dmg" class="stat-mini-pill">💥 Güç: %100</span>
+            <span id="stat-pill-spd" class="stat-mini-pill">⚡ Hız: %100</span>
+            <span id="stat-pill-cov" class="stat-mini-pill buffed">😄 Taraftar: Destek!</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Üst Orta: SKOR (1 - 0) + ROUND 1 / 3 + SÜRE + SABİT MAÇ DURUMU ("HAKEM MAÇI BAŞLATIYOR") -->
+      <div class="hud-scoreboard-center">
+        <div class="scoreboard-stars-box">
+          <span style="color:#24D4CF; font-size:12px;">MAVİ TAKIM</span>
+          <strong style="color:#FFD43B; font-size:19px; margin:0 6px;" id="arena-score-text">0 - 0</strong>
+          <span style="color:#FF573D; font-size:12px;">KIRMIZI TAKIM</span>
+        </div>
+        <div class="scoreboard-timer-box" style="display:flex; align-items:center; gap:10px;">
+          <span id="arena-round-badge" style="color:#EAF5FF; font-weight:900;">Round 1 / 3</span>
+          <span>•</span>
+          <span>⏱ <strong id="arena-timer-text">45</strong>sn</span>
+          <span>•</span>
+          <span id="arena-turn-indicator" style="color:#FFD43B; font-weight:900;">⚖️ HAKEM MAÇI BAŞLATIYOR</span>
+        </div>
+      </div>
+
+      <!-- Sağ Üst: Rakip Otobot Boss + Kırmızı HP Barı + Kamera/Mola/Çıkış Kontrolleri (Ringin Üstünü Kapatmaz!) -->
+      <div class="hud-fighter-box" style="min-width:295px;">
+        <div style="flex:1; text-align:right;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
+            <span id="rival-round-pips" style="font-size:12px; color:#FFD43B;">⚪⚪</span>
+            <span id="arena-rival-name" style="font-size:13px; font-weight:900; color:#FF9C38;">RAKİP OTOBOT</span>
+          </div>
+          <div class="sp-bar-shell">
+            <div id="rival-balance-bar" class="sp-bar-fill rival" style="width:100%;"></div>
+            <div id="rival-castle-hp-text" class="sp-bar-label">HP 100 / 100</div>
+          </div>
+          <div id="rival-live-stats-row" class="live-stats-strip" style="justify-content:flex-end;">
+            <span id="rival-theme-pill" class="stat-mini-pill rival-pill">🤖 Otobot: Dengeli Düellocu</span>
+          </div>
+        </div>
+        <div class="pilot-portrait-mini rival">
+          <img id="arena-rival-face-img" src="assets/sprites/pilot_red_avatar.png" alt="Rival" style="width:100%; height:100%; object-fit:cover;" />
+        </div>
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <div style="display:flex; gap:4px;">
+            <button id="btn-referee-pause" class="btn-gold-gifts" style="padding:4px 7px; font-size:11px;" onclick="window.toggleRefereePause()" title="Hakem Molası (Duraklat)">⚖️ Mola</button>
+            <button class="btn-red-pill" style="padding:4px 8px; font-size:11px;" onclick="window.exitArenaToHub()" title="Haritaya Dön">✖</button>
+          </div>
+          <div style="display:flex; gap:4px;">
+            <button class="btn-blue-pill" style="padding:3px 7px; font-size:10.5px;" onclick="window.toggleCameraDockDrawer()" title="Kamera Açısı Seç">🎥 Kamera</button>
+            <button id="btn-open-duel-rules" class="btn-blue-pill" style="padding:3px 7px; font-size:10.5px;" onclick="window.openDuelRulesModal()" title="Nasıl Oynanır?">📘</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ORTA 3D PERSPEKTİF RİNG SAHNESİ (ÜST MENÜ KALABALIĞINDAN ARINDIRILMIŞ SAF 3D DÜNYA KATMANI) -->
+    <div class="arena-stage-wrap">
+      <!-- GİZLENEBİLİR KOMPAKT KAMERA SEÇİCİ (Sadece '🎥 Kamera' butonuna basıldığında açılır, ringi kapatmaz!) -->
+      <div class="floating-camera-dock" id="floating-camera-dock" style="display:none;">
+        <button id="btn-cam-GTA_TPS" class="cam-mode-btn active" onclick="window.setArenaCameraMode('GTA_TPS')">
+          🎮 3D RİNG
+        </button>
+        <button id="btn-cam-FPS_COCKPIT" class="cam-mode-btn" onclick="window.setArenaCameraMode('FPS_COCKPIT')">
+          🥽 KASKTAN İZLE (FPS)
+        </button>
+        <button id="btn-cam-BROADCAST" class="cam-mode-btn" onclick="window.setArenaCameraMode('BROADCAST')">
+          🏟️ STADYUM TV
+        </button>
+        <button id="btn-cam-FIGHT_SIDE" class="cam-mode-btn" onclick="window.setArenaCameraMode('FIGHT_SIDE')">
+          🥊 YAN RİNG
+        </button>
+      </div>
+
+      <div id="onboarding-step-banner" class="onboarding-banner" style="display:none;">
+        🔔 SADE RİNG DÜELLOSU: Hakem zili çaldığında sağ alttan Bilyeye bas!
+      </div>
+
+      <!-- SCREEN 7: HAKEM MOLASI (DURAKLATMA MENÜSÜ OVERLAY — HAKEM ROBOTU ORTADA GÖRÜNÜR KALIR!) -->
+      <div id="referee-pause-menu-bar" style="position:absolute; bottom:96px; left:50%; transform:translateX(-50%); display:none; align-items:center; gap:8px; background:rgba(17,35,61,0.95); border:3px solid #FFD43B; border-radius:18px; padding:8px 14px; z-index:48; box-shadow:0 10px 28px rgba(0,0,0,0.85);">
+        <span style="font-size:12.5px; font-weight:900; color:#FFD43B; margin-right:4px;">🏁 HAKEM MOLASI:</span>
+        <button class="btn-play-tour active-pulse" style="padding:6px 14px; font-size:12.5px;" onclick="window.toggleRefereePause()">▶️ Devam Et (Zil)</button>
+        <button class="btn-blue-pill" style="padding:6px 12px; font-size:12px;" onclick="window.restartCurrentArenaRound()">🔄 Raundu Yenile</button>
+        <button class="btn-gold-gifts" style="padding:6px 12px; font-size:12px;" onclick="window.openDuelRulesModal()">📘 Kurallar</button>
+        <button class="btn-red-pill" style="padding:6px 12px; font-size:12px;" onclick="window.exitArenaToHub()">🏠 Haritaya Dön</button>
+      </div>
+
+      <!-- SADE VE ANLAŞILIR MAÇ BAŞI OYUN ANLATIMI & NET HASAR TABLOSU MODALI -->
+      <div id="duel-rules-overlay" style="position:absolute; inset:0; display:none; align-items:center; justify-content:center; background:rgba(17,35,61,0.9); z-index:55; padding:12px;">
+        <div style="background:linear-gradient(180deg,#159FE8 0%,#11233D 100%); border:4px solid #FFD43B; border-radius:22px; padding:14px 18px; max-width:650px; width:96%; color:#F5F7FF; box-shadow:0 12px 32px rgba(0,0,0,0.85);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <h3 class="cartoon-title" style="font-size:21px; color:#FFD43B;">📘 SADE RİNG DÜELLOSU: NASIL OYNANIR?</h3>
+            <button class="btn-red-pill" style="padding:4px 10px; font-size:12px;" onclick="window.closeDuelRulesModal()">Başla! 🔔</button>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:12px; line-height:1.42; margin-bottom:10px;">
+            <div style="background:rgba(17,35,61,0.75); border:2px solid #24D4CF; border-radius:12px; padding:9px;">
+              <div style="color:#24D4CF; font-weight:900; font-size:13px; margin-bottom:4px;">1️⃣ HAKEM ROBOTU &amp; DÜELLO AKIŞI</div>
+              <div>• Siyah-Beyaz çizgili <strong>Hakem Robot</strong>; <strong>Oyun Başladığında</strong>, <strong>Duraklatıldığında (Mola)</strong> ve <strong>Raund Sonuçlandığında</strong> ringin tam ortasında belirir ve robotları yönlendirir.</div>
+              <div>• Raund başında robotlar ortada <strong>Tokalaşır</strong> ve <strong>🔔 DONG! Zili</strong> ile dövüş başlar.</div>
+            </div>
+
+            <div style="background:rgba(17,35,61,0.75); border:2px solid #63D957; border-radius:12px; padding:9px;">
+              <div style="color:#63D957; font-weight:900; font-size:13px; margin-bottom:4px;">2️⃣ DUYGUSAL TARAFTARLAR &amp; HAREKET</div>
+              <div>• Sağ alttan bilyeye bastığın anda göbekten doğrudan ateşlenir (karmaşık yönlendirme veya rastgele zırh duvarı yoktur!).</div>
+              <div>• Tribündeki taraftarlar vuruşlarına göre <strong>😄 Destek</strong>, hasar aldığında <strong>😡 Kızgınlık</strong>, beklediğinde <strong>😒 Küslük</strong> veya canın azaldığında <strong>😢 Üzgünlük</strong> yaşar!</div>
+            </div>
+          </div>
+
+          <!-- NET HASAR TABLOSU: HANGİ VURUŞTA NE KADAR CAN KAYBEDİLİR? -->
+          <div style="background:#11233D; border:2.5px solid #FFD43B; border-radius:12px; padding:8px 12px; margin-bottom:10px;">
+            <div style="color:#FFD43B; font-weight:900; font-size:12.5px; margin-bottom:5px; text-align:center;">
+              💥 HANGİ VURUŞTA NE KADAR CAN (HP) GİDER?
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:6px; text-align:center; font-size:11.5px; font-weight:800;">
+              <div style="background:rgba(255,156,56,0.2); border:1.5px solid #FF9C38; border-radius:8px; padding:6px;">
+                <div style="color:#FFC857;">🔥 Hızlı Bilye (1⚡)</div>
+                <div style="color:#63D957; font-size:13px;"><strong>-30 HP</strong></div>
+              </div>
+              <div style="background:rgba(36,212,207,0.2); border:1.5px solid #24D4CF; border-radius:8px; padding:6px;">
+                <div style="color:#EAF5FF;">💫 Falso Bilye (1⚡)</div>
+                <div style="color:#63D957; font-size:13px;"><strong>-35 HP</strong></div>
+              </div>
+              <div style="background:rgba(234,245,255,0.15); border:1.5px solid #EAF5FF; border-radius:8px; padding:6px;">
+                <div style="color:#F5F7FF;">⚙️ Ağır Bilye (2⚡)</div>
+                <div style="color:#63D957; font-size:13px;"><strong>-45 HP</strong></div>
+              </div>
+              <div style="background:rgba(255,212,59,0.25); border:1.5px solid #FFD43B; border-radius:8px; padding:6px;">
+                <div style="color:#FFD43B;">💥 ÖZEL VURUŞ (%100)</div>
+                <div style="color:#FF573D; font-size:13px;"><strong>-95 HP!</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:11.5px; color:#EAF5FF;">
+            <span>🕹️ <strong>Kaçış:</strong> Rakip atış yaparken <strong>Yön Tuşlarıyla</strong> yukarı/aşağı/sağa/sola kaç veya <strong>💨 Zıpla (%100 Kaçış)</strong>!</span>
+            <button class="btn-play-tour active-pulse" style="padding:7px 20px; font-size:14px;" onclick="window.closeDuelRulesModal()">
+              🔔 RİNGE ÇIK VE DÜELLOYA BAŞLA!
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RAUND GEÇİŞ & HAKEM SEREMONİSİ OVERLAY (TOKALAŞMA -> DONG! ZİL SESİ -> FIGHT!) -->
+      <div id="round-splash-overlay" style="position:absolute; inset:0; display:none; align-items:center; justify-content:center; flex-direction:column; background:rgba(17,35,61,0.48); z-index:35; pointer-events:none;">
+        <div id="round-splash-title" class="cartoon-title" style="font-size:48px; color:#FFD43B; text-shadow:0 6px 0 #11233D, 0 0 28px #FF9C38;">🔔 RAUND 1</div>
+        <div id="round-splash-sub" class="cartoon-title" style="font-size:21px; color:#24D4CF; margin-top:6px; text-align:center; padding:0 16px;">HAKEM ROBOTLARI ORTAYA ÇAĞIRIYOR — TOKALAŞMA!</div>
+      </div>
+
+      <canvas id="arena-canvas" width="1280" height="620"></canvas>
+
+      <!-- ALT SABİT 2D KOMUT KATMANI: [HEDEFLE] [SAVUN] | [BİLYE GÜCÜ] | [3 BİLYE & ÖZEL VURUŞ] -->
+      <div class="arena-controls-bottom">
+        <!-- Sol Alt: HEDEFLE (4 Yönlü Hareket) + SAVUN (Zıpla/Kaç & Kalkan) -->
+        <div style="pointer-events:auto; display:flex; gap:8px; align-items:flex-end;">
+          <div class="virtual-dpad-ring" title="HEDEFLE & HAREKET ET">
+            <button class="dpad-arrow up" onpointerdown="window.startHeroMove(0, -1)" onpointerup="window.stopHeroMove()" onpointercancel="window.stopHeroMove()" onpointerleave="window.stopHeroMove()" ontouchend="window.stopHeroMove()" onclick="window.nudgeMechaPosition(0, -28)" title="Yukarı (W / ↑)">▲</button>
+            <button class="dpad-arrow down" onpointerdown="window.startHeroMove(0, 1)" onpointerup="window.stopHeroMove()" onpointercancel="window.stopHeroMove()" onpointerleave="window.stopHeroMove()" ontouchend="window.stopHeroMove()" onclick="window.nudgeMechaPosition(0, 28)" title="Aşağı (S / ↓)">▼</button>
+            <button class="dpad-arrow left" onpointerdown="window.startHeroMove(-1, 0)" onpointerup="window.stopHeroMove()" onpointercancel="window.stopHeroMove()" onpointerleave="window.stopHeroMove()" ontouchend="window.stopHeroMove()" onclick="window.nudgeMechaPosition(-34, 0)" title="Geri (A / ←)">◀</button>
+            <button class="dpad-arrow right" onpointerdown="window.startHeroMove(1, 0)" onpointerup="window.stopHeroMove()" onpointercancel="window.stopHeroMove()" onpointerleave="window.stopHeroMove()" ontouchend="window.stopHeroMove()" onclick="window.nudgeMechaPosition(34, 0)" title="İleri (D / →)">▶</button>
+            <div class="dpad-center-knob" onclick="window.activateTacticalStance('dodge')" title="HEDEFLE"><span style="font-size:9px; font-weight:900;">HEDEFLE</span></div>
+          </div>
+
+          <div style="display:flex; gap:6px; align-items:flex-end;">
+            <button id="btn-stance-dodge" class="btn-blue-pill" style="flex-direction:column; padding:7px 11px; border-color:#63D957; background:linear-gradient(180deg,#63D957,#3CB330); box-shadow:0 4px 0 #288A1E;" onclick="window.activateTacticalStance('dodge')">
+              <span style="font-size:19px;">💨</span>
+              <span style="font-size:11px; font-weight:900;">KAÇ / ZIPLA</span>
+              <span style="font-size:8.5px; color:#FFD43B;">%100 Sıyrıl</span>
+            </button>
+
+            <button id="btn-stance-guard" class="btn-blue-pill" style="flex-direction:column; padding:7px 11px; border-color:#24D4CF;" onclick="window.activateTacticalStance('guard')">
+              <span style="font-size:19px;">🛡️</span>
+              <span style="font-size:11px; font-weight:900;">SAVUN</span>
+              <span style="font-size:8.5px; color:#FFD43B;">%80 Blok</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Alt Orta: BİLYE GÜCÜ (5 Bölmeli Göbek Çekirdeği Enerji Şarjörü) -->
+        <div class="energy-magazine-bar" id="energy-magazine-bar" title="BİLYE GÜCÜ (5 Bölmeli Enerji)">
+          <span class="energy-bolt-icon">⚡</span>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:2px; transform:skewX(10deg);">
+            <span style="font-size:9.5px; font-weight:900; color:#FFD43B; letter-spacing:0.5px;">BİLYE GÜCÜ</span>
+            <div class="energy-cells-row" id="energy-cells-container" style="transform:skewX(-10deg);">
+              <div class="energy-cell filled"></div>
+              <div class="energy-cell filled"></div>
+              <div class="energy-cell filled"></div>
+              <div class="energy-cell filled"></div>
+              <div class="energy-cell filled"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sağ Alt: 3D KÜRE GÖRSELLİ GÖBEKTEN BİLYE ATIŞI & ÖZEL VURUŞ -->
+        <div class="tactical-right-cluster">
+          <div class="tactical-marbles-deck">
+            <button id="btn-marble-heavy_steel" class="marble-type-btn" onclick="window.selectMarbleType('heavy_steel'); window.launchStarMarble(false);">
+              <span class="marble-cost-badge">2⚡</span>
+              <div class="marble-type-sphere heavy">
+                <img src="assets/sprites/btn_heavy_3d.png" alt="Ağır" />
+              </div>
+              <span class="marble-type-label" id="lbl-marble-heavy">Ağır (-45)</span>
+            </button>
+
+            <button id="btn-marble-fast_wind" class="marble-type-btn selected" onclick="window.selectMarbleType('fast_wind'); window.launchStarMarble(false);">
+              <span class="marble-cost-badge">1⚡</span>
+              <div class="marble-type-sphere fast">
+                <img src="assets/sprites/btn_fast_3d.png" alt="Hızlı" />
+              </div>
+              <span class="marble-type-label" id="lbl-marble-fast">Hızlı (-30)</span>
+            </button>
+
+            <button id="btn-marble-curve_star" class="marble-type-btn" onclick="window.selectMarbleType('curve_star'); window.launchStarMarble(false);">
+              <span class="marble-cost-badge">1⚡</span>
+              <div class="marble-type-sphere curve">
+                <img src="assets/sprites/btn_curve_3d.png" alt="Falso" />
+              </div>
+              <span class="marble-type-label" id="lbl-marble-curve">Falso (-35)</span>
+            </button>
+          </div>
+
+          <button id="btn-super-shot" class="btn-super-shot" onclick="window.triggerSuperShot()">
+            <img src="assets/sprites/btn_super_3d.png" alt="Özel Vuruş" style="width:36px; height:36px; object-fit:contain;" />
+            <span data-i18n="UI_SUPER_SHOT">ÖZEL VURUŞ</span>
+            <span id="super-charge-text" style="font-size:10px; color:#FFD43B; margin-top:1px;">0% (-95 HP)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCREEN 8 (SPRINT 2 SONUÇ EKRANI): ZAFER ANİMASYONU, PUAN TABLOSU & YENİDEN OYNA / DEVAM ET ==================== -->
+  <div id="modal-victory" class="modal-backdrop">
+    <div class="modal-card" style="max-width:580px; text-align:center;">
+      <div style="display:flex; align-items:center; justify-content:center; gap:14px;">
+        <img id="victory-hero-3d-img" src="assets/sprites/mecha_blue_3d.png" alt="Şampiyon Robot" class="hero-25d-model-img" style="width:82px; height:82px;" />
+        <div>
+          <h2 id="victory-modal-title" class="cartoon-title" style="font-size:25px;">🏆 RİNG ŞAMPİYONU! (K.O.!)</h2>
+          <div id="victory-stars-row" style="font-size:32px; letter-spacing:8px;">⭐⭐⭐</div>
+        </div>
+      </div>
+      <p id="victory-summary-text" style="font-size:14px; font-weight:800; color:#F5F7FF;">
+        Bölüm Tamamlandı!
+      </p>
+
+      <!-- PUAN TABLOSU & BÖLÜM İSTATİSTİKLERİ -->
+      <div style="background:#11233D; border:3px solid #24D4CF; border-radius:14px; padding:10px; text-align:left; font-size:12.5px; font-weight:800; display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+        <div>🥊 Kazanılan Raund: <span id="stat-rounds-won" style="color:#63D957;">2 / 3</span></div>
+        <div>💥 Toplam Hasar: <span id="stat-damage-dealt" style="color:#FFD43B;">240 HP</span></div>
+        <div>🛡️ Başarılı Koruma/Kaçma: <span id="stat-blocks-made" style="color:#24D4CF;">3 Kez</span></div>
+        <div>🏅 Turnuva Puanı: <span id="stat-total-score" style="color:#A96BEB;">1,450 Puan</span></div>
+      </div>
+
+      <!-- SONRAKİ ZORLU BÖLÜM İÇİN KALICI IRON-MECHA ÖZELLİĞİ (PERK) SEÇİMİ -->
+      <div style="background:rgba(17,35,61,0.55); border:2.5px solid #FFD43B; border-radius:14px; padding:8px;">
+        <div style="font-size:13px; font-weight:900; color:#FFD43B; margin-bottom:6px;">
+          ⚡ SONRAKİ BÖLÜM İÇİN ROBOTUNA YENİ ÖZELLİK KAZANDIR:
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px;">
+          <button class="btn-blue-pill" style="flex-direction:column; padding:6px;" onclick="window.selectVictoryPerk('perk_plasma')">
+            <span>🔥 Plazma Namlu</span>
+            <span style="font-size:10px; color:#FFD43B;">+15 Bilye Hasarı</span>
+          </button>
+          <button class="btn-blue-pill" style="flex-direction:column; padding:6px;" onclick="window.selectVictoryPerk('perk_titanium')">
+            <span>🛡️ Titanyum Zırh</span>
+            <span style="font-size:10px; color:#FFD43B;">+35 Maksimum HP</span>
+          </button>
+          <button class="btn-blue-pill" style="flex-direction:column; padding:6px;" onclick="window.selectVictoryPerk('perk_thruster')">
+            <span>💨 Turbo Jet</span>
+            <span style="font-size:10px; color:#FFD43B;">+%25 Hızlı Şarj</span>
+          </button>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn-blue-pill" style="padding:9px 14px;" onclick="window.replayCurrentChapterFromVictory()">
+          🔄 Yeniden Oyna
+        </button>
+        <button id="btn-double-reward" class="btn-buy-gold" style="width:auto; padding:9px 15px;" onclick="window.claimDoubleVictoryCoins()">
+          🎬 2x Altın Kazan
+        </button>
+        <button class="btn-play-tour active-pulse" onclick="window.advanceToNextTourFromVictory()">
+          Devam Et (Sonraki Bölüm) ➡
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCREEN 9: DOSTÇA RÖVANŞ / YENİLGİ EKRANI MODALI ==================== -->
+  <div id="modal-defeat" class="modal-backdrop">
+    <div class="modal-card" style="max-width:480px; text-align:center; border-color:#FF573D;">
+      <h2 class="cartoon-title" style="font-size:24px; color:#FFD43B;">💪 ÇOK YAKLAŞTIN! PES ETME!</h2>
+      <p id="defeat-summary-text" style="font-size:13.5px; font-weight:800; color:#EAF5FF;">
+        Otobot bu maçı kazandı ama taraftarların hâlâ seni destekliyor! Antrenman teselli ödülünü al, Robot Atölyesinde zırhını güçlendir veya hemen rövanşa çık!
+      </p>
+      <div style="background:#11233D; border:2.5px dashed #FFC857; border-radius:14px; padding:10px; font-size:14px; font-weight:900; color:#FFC857;">
+        🎁 Antrenman Teselli Ödülü: +50 ★ Yıldız Altını Eklendi!
+      </div>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn-gold-gifts" style="padding:9px 16px;" onclick="window.closeDefeatModalToHub()">
+          🛠️ Atölyede Güçlen
+        </button>
+        <button class="btn-play-tour active-pulse" style="padding:9px 18px;" onclick="window.retryCurrentChapterFromDefeat()">
+          🔄 Hemen Rövanş Oyna!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BİLDİRİM TOAST -->
+  <div id="toast-banner">Harika!</div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

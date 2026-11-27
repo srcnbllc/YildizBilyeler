@@ -1,0 +1,90 @@
+{
+  "UI_GAME_TITLE": {
+    "tr": "Yıldız Bilyeler: Büyük Turnuva",
+    "en": "Star Marbles: Toy League"
+  },
+  "UI_HEADER_TITLE": {
+    "tr": "Çekirdek Atıcılar",
+    "en": "Core Launchers"
+  },
+  "UI_BACK": {
+    "tr": "Hikaye",
+    "en": "Story"
+  },
+  "UI_GIFTS": {
+    "tr": "HEDİYELER",
+    "en": "GIFTS"
+  },
+  "UI_HEROES": {
+    "tr": "KAHRAMANLAR",
+    "en": "HEROES"
+  },
+  "UI_TOURNAMENTS": {
+    "tr": "TURNUVALAR",
+    "en": "TOURNAMENTS"
+  },
+  "UI_TOY_SHOP": {
+    "tr": "OYUNCAKÇI",
+    "en": "TOY SHOP"
+  },
+  "UI_SPECIAL_PARTS": {
+    "tr": "ÖZEL PARÇALAR",
+    "en": "SPECIAL PARTS"
+  },
+  "UI_STAR_MARBLES": {
+    "tr": "YILDIZ BİLYELER",
+    "en": "STAR MARBLES"
+  },
+  "UI_STAR_MARBLES_SUB": {
+    "tr": "Enerji Küresi Paketleri",
+    "en": "Energy Orb Packs"
+  },
+  "UI_PLAY": {
+    "tr": "Oyna",
+    "en": "Play"
+  },
+  "UI_COMPLETED": {
+    "tr": "TAMAMLANDI",
+    "en": "COMPLETED"
+  },
+  "UI_UPGRADE": {
+    "tr": "YÜKSELT",
+    "en": "UPGRADE"
+  },
+  "UI_SELECT": {
+    "tr": "SEÇİLİ",
+    "en": "ACTIVE"
+  },
+  "UI_SPEED": {
+    "tr": "Hız",
+    "en": "Speed"
+  },
+  "UI_POWER": {
+    "tr": "Güç",
+    "en": "Power"
+  },
+  "UI_BALANCE": {
+    "tr": "Denge",
+    "en": "Balance"
+  },
+  "UI_SUPER_SHOT": {
+    "tr": "SÜPER VURUŞ",
+    "en": "SUPER SHOT"
+  },
+  "UI_NO_ADS": {
+    "tr": "Hazine Sandığı veya REKLAMSIZ",
+    "en": "Treasure Chest or NO ADS"
+  },
+  "UI_NO_ADS_SUB": {
+    "tr": "Ödüllü Sandık & Ebeveyn Korumalı",
+    "en": "Rewarded Chest & Parent Protected"
+  },
+  "UI_PARENTAL_GATE": {
+    "tr": "EBEVEYN KAPISI",
+    "en": "PARENTAL GATE"
+  },
+  "UI_PARENTAL_QUESTION": {
+    "tr": "Devam etmek için işlemi çözün: 7 x 6 = ?",
+    "en": "Solve to continue: 7 x 6 = ?"
+  }
+}

@@ -1,0 +1,1273 @@
+/* ============================================================================
+ * YILDIZ BİLYELER: BÜYÜK TURNUVA (STAR MARBLES: TOY LEAGUE) v2.5
+ * 3D MECHA-ROBOT & GLOWING FLAME ORB CASTLE BREAKER EDITION
+ * Matches Uploaded Reference Designs:
+ * - Left: KAHRAMANLAR (Pilot Boy + Armored Mecha Robot + Segmented Hız/Güç Bars)
+ * - Center: TURNUVALAR (10 Winding Isometric Stadiums with Play & Story Intro)
+ * - Right: MAĞAZA (Pink/Magenta/Gold Awning, Alev Başlığı, Zırhlı Ayak, Bilye Paketleri, Altın Sandık / REKLAMSIZ, Round Red EBEVEYN KAPISI badge)
+ * - Arena: 3D Perspective Stadium with Animated Mecha Robots, Chest Core Reactors, Flaming Light Orbs, Destructible 3D Castles, Score & Timer
+ * ============================================================================ */
+
+:root {
+  --sky-blue: #29B6F6;
+  --sky-blue-dark: #0288D1;
+  --panel-navy: #1565C0;
+  --panel-deep: #0D47A1;
+  --action-green: #43A047;
+  --action-green-light: #66BB6A;
+  --action-green-shadow: #1B5E20;
+  --gold-yellow: #FFD54F;
+  --gold-orange: #FFB300;
+  --gold-shadow: #E65100;
+  --cartoon-outline: #0F172A;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  font-family: 'Fredoka', 'Lilita One', 'Nunito', 'Segoe UI', Tahoma, sans-serif;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  background-color: #091E42;
+  color: #FFFFFF;
+}
+
+.cartoon-title {
+  color: #FFFFFF;
+  font-weight: 900;
+  letter-spacing: 0.7px;
+  text-shadow:
+    -2px -2px 0 var(--cartoon-outline),
+     2px -2px 0 var(--cartoon-outline),
+    -2px  2px 0 var(--cartoon-outline),
+     2px  2px 0 var(--cartoon-outline),
+     0px  4px 0 var(--cartoon-outline);
+}
+
+#app-shell {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  padding-top: max(6px, var(--safe-top));
+  padding-bottom: max(6px, var(--safe-bottom));
+  padding-left: max(8px, var(--safe-left));
+  padding-right: max(8px, var(--safe-right));
+  background: radial-gradient(circle at 50% 20%, #4FC3F7 0%, #1E88E5 60%, #0D47A1 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+}
+
+/* ==================== TOP HEADER BAR ==================== */
+.top-header-bar {
+  height: 54px;
+  min-height: 54px;
+  background: linear-gradient(180deg, #29B6F6 0%, #0288D1 100%);
+  border: 3.5px solid var(--cartoon-outline);
+  border-radius: 16px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 0 #01579B, inset 0 2px 0 rgba(255, 255, 255, 0.55);
+  z-index: 10;
+}
+
+.header-left, .header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-red-pill {
+  background: linear-gradient(180deg, #FF5252 0%, #D32F2F 100%);
+  border: 3px solid var(--cartoon-outline);
+  border-radius: 12px;
+  color: #fff;
+  font-weight: 900;
+  font-size: 14px;
+  padding: 6px 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #7F0000, inset 0 2px 0 rgba(255, 255, 255, 0.45);
+}
+.btn-red-pill:active {
+  transform: translateY(2px);
+}
+
+.btn-blue-pill {
+  background: linear-gradient(180deg, #4FC3F7 0%, #0288D1 100%);
+  border: 3px solid var(--cartoon-outline);
+  border-radius: 12px;
+  color: #fff;
+  font-weight: 900;
+  font-size: 13px;
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #01579B, inset 0 2px 0 rgba(255, 255, 255, 0.45);
+}
+.btn-blue-pill:active {
+  transform: translateY(2px);
+}
+
+.btn-gold-gifts {
+  background: linear-gradient(180deg, #FFE082 0%, #FFB300 100%);
+  border: 3px solid var(--cartoon-outline);
+  border-radius: 12px;
+  color: #212121;
+  font-weight: 900;
+  font-size: 13px;
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #E65100, inset 0 2px 0 rgba(255, 255, 255, 0.65);
+}
+
+.currency-pill {
+  background: #0B1938;
+  border: 3px solid var(--cartoon-outline);
+  border-radius: 22px;
+  padding: 3px 8px 3px 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 112px;
+  justify-content: space-between;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.65);
+}
+
+.currency-icon {
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 900;
+}
+.coin-badge {
+  background: radial-gradient(circle at 30% 30%, #FFF176, #FFB300);
+  border: 2px solid var(--cartoon-outline);
+  color: #E65100;
+}
+.gem-badge {
+  background: radial-gradient(circle at 30% 30%, #80D8FF, #00B0FF);
+  border: 2px solid var(--cartoon-outline);
+  color: #01579B;
+}
+
+.currency-val {
+  font-weight: 900;
+  font-size: 16px;
+  color: #FFF;
+  text-shadow: 1px 1px 0 #000;
+}
+
+.currency-plus {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #66BB6A, #2E7D32);
+  border: 2px solid var(--cartoon-outline);
+  color: #FFF;
+  font-weight: 900;
+  font-size: 15px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* ==================== 3-COLUMN HUB LAYOUT ==================== */
+.hub-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 295px 1fr 295px;
+  gap: 10px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ==================== LEFT PANEL: KAHRAMANLAR (PILOT + MECHA ROBOT CARDS) ==================== */
+.heroes-panel {
+  background: linear-gradient(180deg, #1E88E5 0%, #1565C0 100%);
+  border: 3.5px solid var(--cartoon-outline);
+  border-radius: 20px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 6px 0 #092C61, inset 0 2px 0 rgba(255,255,255,0.45);
+  overflow-y: auto;
+}
+
+.panel-header-title {
+  text-align: center;
+  font-size: 21px;
+  margin-bottom: 2px;
+}
+
+.mecha-hero-card {
+  position: relative;
+  border: 3.5px solid var(--cartoon-outline);
+  border-radius: 16px;
+  padding: 8px 10px;
+  cursor: pointer;
+  transition: transform 0.14s, box-shadow 0.14s;
+  overflow: hidden;
+}
+.mecha-hero-card.blue-theme {
+  background: linear-gradient(135deg, #4FC3F7 0%, #0288D1 60%, #01579B 100%);
+  box-shadow: 0 5px 0 #013A6B, inset 0 2px 0 rgba(255,255,255,0.65);
+}
+.mecha-hero-card.red-theme {
+  background: linear-gradient(135deg, #FF8A65 0%, #E53935 60%, #8E0000 100%);
+  box-shadow: 0 5px 0 #5F0000, inset 0 2px 0 rgba(255,255,255,0.65);
+}
+.mecha-hero-card.selected {
+  outline: 4px solid #76FF03;
+  transform: scale(1.015);
+}
+
+.mecha-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  height: 92px;
+}
+
+.mecha-badge-corner {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFF176 0%, #FFA000 100%);
+  border: 2.5px solid var(--cartoon-outline);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  box-shadow: 0 2px 0 rgba(0,0,0,0.4);
+}
+
+.mecha-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 2px;
+}
+
+.mecha-hero-name {
+  font-size: 17px;
+  font-weight: 900;
+  color: #FFF;
+  text-shadow:
+    -2px -2px 0 #111,
+     2px -2px 0 #111,
+    -2px  2px 0 #111,
+     2px  2px 0 #111;
+}
+
+.btn-story-mini {
+  background: rgba(15, 23, 42, 0.78);
+  border: 2px solid #FFD54F;
+  border-radius: 8px;
+  color: #FFD54F;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 3px 8px;
+  cursor: pointer;
+}
+
+/* Bottom Locked / Stats & Upgrade Control Box (Matches Image 2 Bottom Panel) */
+.hero-upgrade-control-box {
+  background: linear-gradient(180deg, #455A64 0%, #263238 100%);
+  border: 3.5px solid var(--cartoon-outline);
+  border-radius: 16px;
+  padding: 9px;
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 8px;
+  align-items: center;
+  box-shadow: 0 5px 0 #111927, inset 0 2px 0 rgba(255,255,255,0.25);
+}
+
+.silhouette-mystery-box {
+  height: 118px;
+  background: linear-gradient(180deg, #546E7A 0%, #37474F 100%);
+  border: 2.5px solid var(--cartoon-outline);
+  border-radius: 12px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.lock-corner-icon {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  background: #90A4AE;
+  border: 2px solid #111;
+  border-radius: 6px;
+  font-size: 11px;
+  padding: 1px 4px;
+}
+
+.stats-upgrade-col {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.segmented-stat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 900;
+  color: #FFF;
+  text-shadow: 1px 1px 0 #000;
+}
+
+.segments-track {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 2px;
+  background: #111927;
+  padding: 2px;
+  border-radius: 6px;
+  border: 2px solid #000;
+}
+
+.seg-cell {
+  height: 10px;
+  border-radius: 2px;
+  background: #263238;
+}
+.seg-cell.active-cyan {
+  background: linear-gradient(180deg, #80D8FF, #00B0FF);
+  box-shadow: 0 0 4px #00E5FF;
+}
+.seg-cell.active-orange {
+  background: linear-gradient(180deg, #FFD54F, #FF9100);
+  box-shadow: 0 0 4px #FFAB00;
+}
+
+.upgrade-action-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.upgrade-side-icon {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.btn-upgrade-big {
+  flex: 1;
+  background: linear-gradient(180deg, #76FF03 0%, #43A047 100%);
+  border: 2.5px solid var(--cartoon-outline);
+  border-radius: 10px;
+  padding: 3px 8px;
+  color: #FFF;
+  font-weight: 900;
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+  box-shadow: 0 3px 0 #1B5E20, inset 0 1.5px 0 rgba(255,255,255,0.6);
+}
+.btn-upgrade-big:active {
+  transform: translateY(2px);
+}
+
+/* ==================== CENTER PANEL: TURNUVALAR (10 STADIUM ARENAS) ==================== */
+.tournaments-panel {
+  position: relative;
+  background: linear-gradient(180deg, #4FC3F7 0%, #81D4FA 48%, #FFE0B2 100%);
+  border: 3.5px solid var(--cartoon-outline);
+  border-radius: 20px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 6px 0 #092C61, inset 0 3px 0 rgba(255,255,255,0.65);
+}
+
+.map-scroll-viewport {
+  position: relative;
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 4px;
+  z-index: 2;
+}
+
+.tournament-road-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 6px 4px 16px 4px;
+}
+
+.tour-stage-island {
+  position: relative;
+  background: linear-gradient(180deg, #FFF3E0 0%, #FFCC80 100%);
+  border: 3.5px solid var(--cartoon-outline);
+  border-radius: 20px;
+  padding: 9px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 5px 0 #8D5524, inset 0 2px 0 rgba(255,255,255,0.8);
+}
+.tour-stage-island.active-tour {
+  background: linear-gradient(180deg, #E8F5E9 0%, #81C784 100%);
+  box-shadow: 0 5px 0 #1B5E20, 0 0 0 3px #FFD54F;
+}
+.tour-stage-island.locked-tour {
+  background: linear-gradient(180deg, #ECEFF1 0%, #90A4AE 100%);
+  box-shadow: 0 4px 0 #37474F;
+  opacity: 0.9;
+}
+
+.island-visual {
+  width: 82px;
+  height: 58px;
+  border-radius: 14px;
+  border: 2.5px solid var(--cartoon-outline);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+  box-shadow: inset 0 -4px 0 rgba(0,0,0,0.25);
+}
+
+.island-meta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.island-title {
+  font-size: 15.5px;
+  font-weight: 900;
+  color: #FFF;
+  text-shadow:
+    -1.5px -1.5px 0 #111,
+     1.5px -1.5px 0 #111,
+    -1.5px  1.5px 0 #111,
+     1.5px  1.5px 0 #111;
+}
+
+.island-subtitle {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #1E293B;
+}
+
+.badge-completed {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #C8E6C9;
+  border: 2.5px solid #1B5E20;
+  color: #1B5E20;
+  font-weight: 900;
+  font-size: 12px;
+  padding: 4px 9px;
+  border-radius: 10px;
+}
+
+.btn-play-tour {
+  background: linear-gradient(180deg, #42A5F5 0%, #1E88E5 100%);
+  border: 3px solid var(--cartoon-outline);
+  border-radius: 14px;
+  color: #FFF;
+  font-weight: 900;
+  font-size: 15px;
+  padding: 7px 18px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #0D47A1, inset 0 2px 0 rgba(255,255,255,0.55);
+}
+.btn-play-tour.active-pulse {
+  background: linear-gradient(180deg, #66BB6A 0%, #43A047 100%);
+  box-shadow: 0 4px 0 #1B5E20, inset 0 2px 0 rgba(255,255,255,0.55);
+  animation: pulseBtn 1.5s infinite ease-in-out;
+}
+@keyframes pulseBtn {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+.lock-pill {
+  background: #455A64;
+  border: 2.5px solid var(--cartoon-outline);
+  border-radius: 12px;
+  padding: 6px 11px;
+  color: #ECEFF1;
+  font-weight: 900;
+  font-size: 12.5px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* ==================== RIGHT PANEL: MAĞAZA (MATCHES IMAGE 3 REFERENCE) ==================== */
+.shop-outer-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.toy-shop-panel {
+  flex: 1;
+  background: linear-gradient(180deg, #1E88E5 0%, #1565C0 100%);
+  border: 3.5px solid var(--cartoon-outline);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 6px 0 #092C61;
+  position: relative;
+}
+
+/* Pink / Magenta / Gold Striped Awning Roof (Matches Image 3 "MAĞAZA") */
+.shop-awning-roof {
+  position: relative;
+  height: 52px;
+  background: repeating-linear-gradient(
+    90deg,
+    #F06292 0px,
+    #F06292 28px,
+    #FFD54F 28px,
+    #FFD54F 56px,
+    #BA68C8 56px,
+    #BA68C8 84px
+  );
+  border-bottom: 4px solid var(--cartoon-outline);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+}
+
+.shop-body {
+  flex: 1;
+  padding: 8px 10px 12px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  overflow-y: auto;
+}
+
+.shop-section-title {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 900;
+  color: #FFF;
+  text-shadow: 1.5px 1.5px 0 #111;
+}
+
+.shop-items-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.shop-item-card {
+  position: relative;
+  border: 2.5px solid var(--cartoon-outline);
+  border-radius: 14px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  box-shadow: 0 3px 0 rgba(0,0,0,0.4), inset 0 1.5px 0 rgba(255,255,255,0.55);
+}
+.shop-item-card.gold-card {
+  background: linear-gradient(180deg, #FFE082 0%, #FFB300 100%);
+}
+.shop-item-card.steel-card {
+  background: linear-gradient(180deg, #B0BEC5 0%, #78909C 100%);
+}
+.shop-item-card.purple-card {
+  background: linear-gradient(180deg, #CE93D8 0%, #8E24AA 100%);
+}
+
+.shop-item-name {
+  font-size: 11.5px;
+  font-weight: 900;
+  color: #FFF;
+  text-align: center;
+  text-shadow: 1.2px 1.2px 0 #111;
+}
+
+.btn-buy-gold {
+  width: 100%;
+  background: linear-gradient(180deg, #FFD54F 0%, #FFA000 100%);
+  border: 2.5px solid var(--cartoon-outline);
+  border-radius: 10px;
+  padding: 4px 6px;
+  color: #111;
+  font-weight: 900;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #E65100, inset 0 1.5px 0 rgba(255,255,255,0.7);
+}
+.btn-buy-gold:active {
+  transform: translateY(2px);
+}
+
+/* Altın Sandık veya REKLAMSIZ Banner (Matches Image 3 Bottom Banner) */
+.treasure-noads-banner {
+  background: linear-gradient(135deg, #F48FB1 0%, #80DEEA 50%, #CE93D8 100%);
+  border: 3px solid var(--cartoon-outline);
+  border-radius: 14px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  position: relative;
+  box-shadow: 0 4px 0 #092C61, inset 0 2px 0 rgba(255,255,255,0.65);
+}
+
+.noads-pink-ribbon {
+  display: inline-block;
+  background: linear-gradient(180deg, #EC407A 0%, #C2185B 100%);
+  border: 2px solid var(--cartoon-outline);
+  border-radius: 8px;
+  padding: 2px 8px;
+  color: #FFF;
+  font-weight: 900;
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+/* Round Red EBEVEYN KAPISI Corner Badge (Matches Image 3 Bottom-Right Circle) */
+.btn-parental-circle {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #FF8A65 0%, #E53935 65%, #B71C1C 100%);
+  border: 3.5px solid var(--cartoon-outline);
+  color: #FFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #4A0000, inset 0 2px 0 rgba(255,255,255,0.55);
+  z-index: 15;
+}
+.btn-parental-circle:active {
+  transform: scale(0.95);
+}
+.parental-circle-text {
+  font-size: 9.5px;
+  font-weight: 900;
+  line-height: 1.05;
+  text-align: center;
+  text-shadow: 1px 1px 0 #000;
+}
+
+/* ==================== OVERLAY MODALS ==================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 15, 34, 0.86);
+  backdrop-filter: blur(5px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 14px;
+}
+.modal-backdrop.active {
+  display: flex;
+}
+
+.modal-card {
+  width: min(880px, 95vw);
+  max-height: 92vh;
+  background: linear-gradient(180deg, #29B6F6 0%, #1565C0 100%);
+  border: 4px solid var(--cartoon-outline);
+  border-radius: 22px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 10px 0 #071F46, inset 0 3px 0 rgba(255,255,255,0.55);
+  overflow-y: auto;
+}
+
+.comic-panels-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.comic-frame {
+  background: linear-gradient(180deg, #FFF9C4 0%, #FFE082 100%);
+  border: 3px solid var(--cartoon-outline);
+  border-radius: 14px;
+  padding: 10px;
+  color: #0D47A1;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  box-shadow: 0 4px 0 rgba(0,0,0,0.3);
+}
+.comic-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #1E88E5;
+  border: 2.5px solid var(--cartoon-outline);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+.comic-text {
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.32;
+}
+
+/* ==================== 3D STYLIZED PBR WOODEN TABLE ARENA (MATCHES IMAGES 4 & 5) ==================== */
+#arena-screen {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 50% 35%, #5D3A1A 0%, #2C180B 100%);
+  z-index: 80;
+  display: none;
+  flex-direction: column;
+  padding: max(4px, var(--safe-top)) max(8px, var(--safe-right)) max(4px, var(--safe-bottom)) max(8px, var(--safe-left));
+}
+#arena-screen.active {
+  display: flex;
+}
+
+.arena-hud-top {
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 10px;
+  position: relative;
+  z-index: 20;
+}
+
+.live-stats-strip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 3px;
+  flex-wrap: wrap;
+}
+
+.stat-mini-pill {
+  background: rgba(15, 23, 42, 0.92);
+  border: 1.5px solid #00E5FF;
+  border-radius: 6px;
+  padding: 1px 6px;
+  font-size: 9.5px;
+  font-weight: 900;
+  color: #E0F7FA;
+}
+
+.stat-mini-pill.buffed {
+  border-color: #76FF03;
+  color: #76FF03;
+  box-shadow: 0 0 6px rgba(118, 255, 3, 0.45);
+}
+
+.stat-mini-pill.debuffed {
+  border-color: #FF5252;
+  color: #FF8A80;
+}
+
+.stat-mini-pill.rival-pill {
+  border-color: #FFD54F;
+  color: #FFF59D;
+}
+
+.camera-switcher-bar,
+.floating-camera-dock {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 45;
+  pointer-events: auto;
+  background: rgba(6, 15, 34, 0.88);
+  border: 2.5px solid #00E5FF;
+  border-radius: 14px;
+  padding: 4px 10px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.75), 0 0 14px rgba(0, 229, 255, 0.35);
+}
+
+.cam-mode-btn {
+  background: linear-gradient(180deg, #1E293B 0%, #0F172A 100%);
+  border: 2px solid #475569;
+  border-radius: 10px;
+  color: #E2E8F0;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 5px 10px;
+  cursor: pointer;
+  transition: transform 0.12s, border-color 0.12s, box-shadow 0.12s;
+  white-space: nowrap;
+}
+
+.cam-mode-btn:hover {
+  border-color: #80D8FF;
+}
+
+.cam-mode-btn.active {
+  background: linear-gradient(180deg, #00E5FF 0%, #0288D1 55%, #01579B 100%);
+  border-color: #FFD54F;
+  color: #FFFFFF;
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.9), inset 0 1.5px 0 rgba(255, 255, 255, 0.65);
+  transform: scale(1.05);
+}
+
+.cam-mode-btn.cheer-btn {
+  background: linear-gradient(180deg, #FFD54F 0%, #FF6D00 100%);
+  border-color: #FFF59D;
+  color: #111827;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.hud-fighter-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 3px solid var(--cartoon-outline);
+  border-radius: 14px;
+  padding: 4px 10px;
+  box-shadow: 0 4px 0 rgba(0,0,0,0.5);
+}
+
+.pilot-portrait-mini {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 2.5px solid #0F172A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  background: linear-gradient(180deg, #4FC3F7, #0288D1);
+}
+.pilot-portrait-mini.rival {
+  background: linear-gradient(180deg, #FF8A65, #D32F2F);
+}
+
+.sp-bar-shell {
+  width: 140px;
+  height: 16px;
+  background: #0F172A;
+  border: 2.5px solid var(--cartoon-outline);
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+}
+.sp-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #00E676, #76FF03);
+  transition: width 0.2s ease;
+}
+.sp-bar-fill.rival {
+  background: linear-gradient(90deg, #FF3D00, #FF1744);
+}
+.sp-bar-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 900;
+  color: #FFF;
+  text-shadow: 1px 1px 0 #000;
+}
+
+/* Center Top Trapezoid Scoreboard: ★ 0 - 0 ★ & 01:15 (Matches Images 4 & 5) */
+.hud-scoreboard-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.scoreboard-stars-box {
+  background: linear-gradient(180deg, #283593 0%, #1A237E 100%);
+  border: 3px solid var(--cartoon-outline);
+  border-radius: 12px 12px 6px 6px;
+  padding: 3px 22px;
+  font-size: 20px;
+  font-weight: 900;
+  color: #FFF;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 4px 0 #09122C;
+}
+.scoreboard-timer-box {
+  background: #0F172A;
+  border: 2.5px solid #455A64;
+  border-radius: 0 0 10px 10px;
+  padding: 1px 16px;
+  font-size: 13px;
+  font-weight: 900;
+  color: #E0F7FA;
+  margin-top: -2px;
+}
+
+.arena-stage-wrap {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+#arena-canvas {
+  background: #A46B38;
+  border: 4px solid #3E2311;
+  border-radius: 20px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.75);
+  max-width: 100%;
+  max-height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.onboarding-banner {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #FFF59D 0%, #FFB300 100%);
+  border: 3px solid var(--cartoon-outline);
+  border-radius: 14px;
+  padding: 5px 16px;
+  color: #0F172A;
+  font-weight: 900;
+  font-size: 13px;
+  box-shadow: 0 4px 0 #E65100;
+  pointer-events: none;
+  z-index: 25;
+  text-align: center;
+  max-width: 82%;
+}
+
+/* Bottom HUD Overlay: Left Virtual D-Pad, Center 5-Cell Energy Magazine, Right Heavy/Fast/Curve & ÖZEL VURUŞ (Matches Images 4 & 5) */
+.arena-controls-bottom {
+  position: absolute;
+  bottom: 8px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 25;
+}
+
+/* Bottom-Left Translucent Holographic D-Pad */
+.virtual-dpad-ring {
+  pointer-events: auto;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(128, 216, 255, 0.28) 0%, rgba(2, 136, 209, 0.48) 100%);
+  border: 2.5px solid rgba(128, 216, 255, 0.85);
+  box-shadow: 0 0 16px rgba(0, 229, 255, 0.45), inset 0 0 12px rgba(255, 255, 255, 0.35);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dpad-center-knob {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #E1F5FE, #0288D1);
+  border: 2px solid #FFF;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.45);
+}
+.dpad-arrow {
+  position: absolute;
+  color: #E1F5FE;
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+  padding: 4px;
+  text-shadow: 0 0 6px #00E5FF;
+}
+.dpad-arrow.up { top: 2px; left: 50%; transform: translateX(-50%); }
+.dpad-arrow.down { bottom: 2px; left: 50%; transform: translateX(-50%); }
+.dpad-arrow.left { left: 4px; top: 50%; transform: translateY(-50%); }
+.dpad-arrow.right { right: 4px; top: 50%; transform: translateY(-50%); }
+
+/* Bottom-Center 5-Cell Energy Magazine Bar (⚡ [■][■][■][ ][ ]) */
+.energy-magazine-bar {
+  pointer-events: auto;
+  background: linear-gradient(180deg, #1E3A8A 0%, #0F172A 100%);
+  border: 3px solid var(--cartoon-outline);
+  border-radius: 14px;
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 5px 0 #09122C, inset 0 2px 0 rgba(255,255,255,0.3);
+  transform: skewX(-10deg);
+}
+.energy-bolt-icon {
+  font-size: 20px;
+  color: #FFD54F;
+  filter: drop-shadow(0 2px 2px #000);
+  transform: skewX(10deg);
+}
+.energy-cells-row {
+  display: flex;
+  gap: 5px;
+}
+.energy-cell {
+  width: 24px;
+  height: 20px;
+  border-radius: 5px;
+  background: #1E293B;
+  border: 2px solid #09122C;
+  transition: background 0.15s, box-shadow 0.15s;
+}
+.energy-cell.filled {
+  background: linear-gradient(180deg, #FFF176 0%, #FFB300 100%);
+  box-shadow: 0 0 8px #FFD54F;
+  border-color: #FFF;
+}
+
+/* Bottom-Right Tactical Marble Cards (Heavy, Fast, Curve) & Flaming ÖZEL VURUŞ Circle */
+.tactical-right-cluster {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.tactical-marbles-deck {
+  display: flex;
+  gap: 6px;
+}
+
+.marble-type-btn {
+  width: 56px;
+  height: 66px;
+  background: linear-gradient(180deg, #29B6F6 0%, #1565C0 100%);
+  border: 2.5px solid var(--cartoon-outline);
+  border-radius: 12px;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  position: relative;
+  box-shadow: 0 4px 0 #091E42, inset 0 1.5px 0 rgba(255,255,255,0.5);
+  transition: transform 0.12s;
+}
+.marble-type-btn.selected {
+  outline: 3px solid #FFD54F;
+  transform: translateY(-4px);
+  background: linear-gradient(180deg, #4FC3F7 0%, #0288D1 100%);
+}
+.marble-cost-badge {
+  position: absolute;
+  top: -6px;
+  right: -5px;
+  background: #FFD54F;
+  border: 2px solid #111;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  font-size: 10.5px;
+  font-weight: 900;
+  color: #111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.marble-type-sphere {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid #111;
+}
+.marble-type-sphere.heavy {
+  background: radial-gradient(circle at 30% 30%, #FFFFFF, #90A4AE 55%, #37474F 100%);
+}
+.marble-type-sphere.fast {
+  background: radial-gradient(circle at 30% 30%, #FFF59D, #FF6D00 55%, #D50000 100%);
+  box-shadow: 0 0 8px #FF6D00;
+}
+.marble-type-sphere.curve {
+  background: radial-gradient(circle at 30% 30%, #E0F7FA, #00E5FF 55%, #01579B 100%);
+  box-shadow: 0 0 8px #00E5FF;
+}
+.marble-type-label {
+  font-size: 11px;
+  font-weight: 900;
+  color: #FFF;
+  text-shadow: 1px 1px 0 #000;
+}
+
+/* Flaming Circular ÖZEL VURUŞ Button (Matches Images 4 & 5 Bottom-Right) */
+.btn-super-shot {
+  pointer-events: auto;
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #90A4AE 0%, #455A64 70%, #263238 100%);
+  border: 4px solid #37474F;
+  color: #ECEFF1;
+  font-weight: 900;
+  font-size: 13.5px;
+  line-height: 1.1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #0F172A;
+  transition: transform 0.15s;
+  text-align: center;
+}
+.btn-super-shot.ready {
+  background: radial-gradient(circle at 35% 30%, #FFF176 0%, #FF6D00 55%, #D50000 100%);
+  border-color: #FFD54F;
+  color: #FFF;
+  text-shadow:
+    -1.5px -1.5px 0 #000,
+     1.5px -1.5px 0 #000,
+    -1.5px  1.5px 0 #000,
+     1.5px  1.5px 0 #000;
+  box-shadow: 0 0 24px #FF6D00, 0 0 40px #FFD54F, 0 5px 0 #7F0000;
+  animation: pulseBtn 0.8s infinite;
+}
+
+/* Toast Feedback */
+#toast-banner {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: #0F172A;
+  border: 3px solid #FFD54F;
+  color: #FFF;
+  font-weight: 900;
+  font-size: 14px;
+  padding: 8px 18px;
+  border-radius: 14px;
+  z-index: 250;
+  transition: transform 0.25s ease;
+  pointer-events: none;
+}
+#toast-banner.visible {
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 920px) {
+  .hub-grid {
+    grid-template-columns: 235px 1fr 235px;
+  }
+  .hud-fighter-box {
+    min-width: 215px !important;
+    padding: 3px 7px;
+  }
+}
+
+@media (max-height: 450px) {
+  .top-header-bar {
+    height: 44px;
+    min-height: 44px;
+  }
+  .arena-hud-top {
+    min-height: 54px;
+    padding: 1px 6px;
+  }
+  .virtual-dpad-ring {
+    width: 78px;
+    height: 78px;
+  }
+  .btn-super-shot {
+    width: 72px;
+    height: 72px;
+    font-size: 11.5px;
+  }
+  .marble-type-btn {
+    width: 48px;
+    height: 56px;
+  }
+}

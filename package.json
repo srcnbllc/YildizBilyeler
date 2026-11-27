@@ -1,0 +1,26 @@
+{
+  "name": "yildiz-bilyeler-buyuk-turnuva",
+  "version": "2.0.0",
+  "description": "Yıldız Bilyeler: Büyük Turnuva (Star Marbles: Toy League) - Cross-Platform Android & iOS Hybrid Marble Physics & Toy Customization Game (COPPA, GDPR-K, Google Play Families & Apple Kids Category Compliant)",
+  "main": "www/js/app.js",
+  "scripts": {
+    "sync:targets": "node sync_distribution_targets.js",
+    "sync": "node sync_distribution_targets.js && npx cap sync",
+    "test:rea": "node test_rea_audit.js",
+    "build:apk": "cd android && gradlew.bat assembleDebug",
+    "build:bundle": "cd android && gradlew.bat bundleRelease"
+  },
+  "dependencies": {
+    "@capacitor-community/admob": "^8.1.0",
+    "@capacitor/android": "^8.5.2",
+    "@capacitor/app": "^8.1.1",
+    "@capacitor/cli": "^8.5.2",
+    "@capacitor/core": "^8.5.2",
+    "@capacitor/haptics": "^8.0.2",
+    "@capacitor/ios": "^8.5.2",
+    "@capacitor/screen-orientation": "^8.0.1",
+    "@capacitor/splash-screen": "^8.0.2",
+    "@capacitor/status-bar": "^8.0.3"
+  },
+  "license": "PROPRIETARY"
+}

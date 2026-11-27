@@ -1,0 +1,111 @@
+{
+  "game_id": "star_marbles_toy_league_3d",
+  "version": "2.0.0-3D",
+  "platforms": [
+    "Android",
+    "iOS"
+  ],
+  "compliance": [
+    "COPPA",
+    "Google_Play_Families_Policy",
+    "Apple_Kids_Category"
+  ],
+  "match_rules": {
+    "goals_to_win": 2,
+    "round_time_seconds": 75,
+    "max_energy": 5,
+    "energy_regen_per_second": 0.85,
+    "bank_shot_multiplier": 1.5
+  },
+  "marble_types": [
+    {
+      "id": "heavy_steel",
+      "index": 0,
+      "enum_name": "Heavy",
+      "energy_cost": 2,
+      "speed": 14.0,
+      "mass": 2.5,
+      "curve_force": 0.0
+    },
+    {
+      "id": "fast_wind",
+      "index": 1,
+      "enum_name": "Fast",
+      "energy_cost": 1,
+      "speed": 24.0,
+      "mass": 1.1,
+      "curve_force": 0.0
+    },
+    {
+      "id": "curve_star",
+      "index": 2,
+      "enum_name": "Curve",
+      "energy_cost": 1,
+      "speed": 18.0,
+      "mass": 1.1,
+      "curve_force": 14.0
+    }
+  ],
+  "levels": [
+    {
+      "id": 1,
+      "tr": "Ahşap Oyun Masası (Eğitim)",
+      "en": "Wooden Toy Desk (Tutorial)",
+      "mechanic": "onboarding_4_steps"
+    },
+    {
+      "id": 2,
+      "tr": "Çocuk Parkı Kum Havuzu",
+      "en": "Kids Sandbox Park",
+      "mechanic": "sand_high_friction_zones"
+    },
+    {
+      "id": 3,
+      "tr": "Oyuncak Atölyesi",
+      "en": "Toy Workshop",
+      "mechanic": "moving_lego_train_blocker"
+    },
+    {
+      "id": 4,
+      "tr": "Mini Kaykay Parkı",
+      "en": "Mini Skatepark",
+      "mechanic": "curved_boost_ramps"
+    },
+    {
+      "id": 5,
+      "tr": "Kamp & Doğa Parkı",
+      "en": "Camp & Nature Park",
+      "mechanic": "crosswind_breeze"
+    },
+    {
+      "id": 6,
+      "tr": "Lunapark Karnavalı",
+      "en": "Carnival Funfair",
+      "mechanic": "pinball_elastic_bumpers"
+    },
+    {
+      "id": 7,
+      "tr": "Retro Arcade Salonu",
+      "en": "Retro Arcade Hall",
+      "mechanic": "neon_speed_strips"
+    },
+    {
+      "id": 8,
+      "tr": "Büyük Kristal Stadyum",
+      "en": "Grand Crystal Stadium",
+      "mechanic": "rotating_crystal_shields"
+    },
+    {
+      "id": 9,
+      "tr": "Yerçekimsiz Uzay Üssü",
+      "en": "Zero-G Space Station",
+      "mechanic": "gravity_vortex_wells"
+    },
+    {
+      "id": 10,
+      "tr": "Dijital Şampiyona Finalleri",
+      "en": "Digital Championship Finals",
+      "mechanic": "dynamic_shifting_arena_boss"
+    }
+  ]
+}

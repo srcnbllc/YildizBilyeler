@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Yıldız Bilyeler — Phase 1-3 Interactive UI/UX Design Proposal Prototype</title>
+  <style>
+    /* ============================================================================
+     * PHASE 1 DESIGN SYSTEM TOKENS (MANDATORY 12-COLOR TOY-MECHA PALETTE)
+     * ============================================================================ */
+    :root {
+      --yb-blue-primary: #159FE8;
+      --yb-red-coral: #FF573D;
+      --yb-yellow-star: #FFD43B;
+      --yb-green-play: #63D957;
+      --yb-purple-prisma: #A96BEB;
+      --yb-cyan-plasma: #24D4CF;
+      --yb-orange-flame: #FF9C38;
+      --yb-white-cloud: #F5F7FF;
+      --yb-navy-ink: #11233D;
+      --yb-navy-panel: #203D60;
+      --yb-ice-surface: #EAF5FF;
+      --yb-amber-coin: #FFC857;
+
+      --yb-blue-shadow: #0B5E8F;
+      --yb-red-shadow: #A82310;
+      --yb-yellow-shadow: #C88A00;
+      --yb-green-shadow: #288A1E;
+      --yb-purple-shadow: #5E2B96;
+      --yb-cyan-shadow: #0E7C78;
+      --yb-orange-shadow: #B85900;
+
+      --yb-font-display: 'Fredoka', 'Lilita One', 'Nunito', 'Segoe UI Rounded', 'Arial Rounded MT Bold', 'Segoe UI', sans-serif;
+      --yb-border-thick: 3.5px solid var(--yb-navy-ink);
+      --yb-border-med: 2.5px solid var(--yb-navy-ink);
+      --yb-radius-sm: 12px;
+      --yb-radius-md: 16px;
+      --yb-radius-lg: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      font-family: var(--yb-font-display);
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--yb-navy-ink);
+      color: var(--yb-white-cloud);
+    }
+
+    .yb-title-3d {
+      color: var(--yb-white-cloud);
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      text-shadow:
+        -2px -2px 0 var(--yb-navy-ink),
+         2px -2px 0 var(--yb-navy-ink),
+        -2px  2px 0 var(--yb-navy-ink),
+         2px  2px 0 var(--yb-navy-ink),
+         0px  4px 0 var(--yb-navy-ink);
+    }
+
+    /* ==================== PROTOTYPE SWITCHER BAR (TOP DEV SWITCHER FOR APPROVAL REVIEW) ==================== */
+    .proposal-inspector-bar {
+      height: 40px;
+      background: #0A1526;
+      border-bottom: 2px solid var(--yb-cyan-plasma);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      z-index: 500;
+      position: relative;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .proposal-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+    }
+
+    .proto-tab {
+      background: var(--yb-navy-panel);
+      border: 2px solid var(--yb-blue-primary);
+      color: var(--yb-ice-surface);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.12s;
+      white-space: nowrap;
+    }
+    .proto-tab.active {
+      background: var(--yb-yellow-star);
+      border-color: var(--yb-white-cloud);
+      color: var(--yb-navy-ink);
+      transform: scale(1.04);
+    }
+
+    /* ==================== VIEWPORT CONTAINER ==================== */
+    .prototype-viewport {
+      width: 100vw;
+      height: calc(100vh - 40px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .proto-screen {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+    }
+    .proto-screen.active {
+      display: flex;
+    }
+
+    /* ==================== SCREEN 1-5: MAIN MENU 3-COLUMN HUB REDESIGN ==================== */
+    #screen-hub {
+      padding: 8px 10px;
+      gap: 8px;
+      background: radial-gradient(circle at 50% 18%, var(--yb-cyan-plasma) 0%, var(--yb-blue-primary) 55%, var(--yb-navy-ink) 100%);
+    }
+
+    .yb-top-header {
+      height: 56px;
+      min-height: 56px;
+      background: linear-gradient(180deg, var(--yb-blue-primary) 0%, var(--yb-navy-panel) 100%);
+      border: var(--yb-border-thick);
+      border-radius: var(--yb-radius-md);
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 5px 0 var(--yb-navy-ink), inset 0 2.5px 0 rgba(245, 247, 255, 0.55);
+    }
+
+    .yb-header-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .yb-btn {
+      border: var(--yb-border-med);
+      border-radius: var(--yb-radius-sm);
+      font-weight: 900;
+      font-size: 13px;
+      padding: 6px 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 110ms ease, filter 110ms ease;
+    }
+    .yb-btn:active {
+      transform: translateY(2px);
+    }
+    .yb-btn-purple {
+      background: linear-gradient(180deg, var(--yb-purple-prisma) 0%, #7C3AED 100%);
+      color: var(--yb-white-cloud);
+      box-shadow: 0 3px 0 var(--yb-purple-shadow), inset 0 2px 0 rgba(255,255,255,0.45);
+    }
+    .yb-btn-cyan {
+      background: linear-gradient(180deg, var(--yb-cyan-plasma) 0%, var(--yb-blue-primary) 100%);
+      color: var(--yb-white-cloud);
+      box-shadow: 0 3px 0 var(--yb-blue-shadow), inset 0 2px 0 rgba(255,255,255,0.45);
+    }
+    .yb-btn-gold {
+      background: linear-gradient(180deg, var(--yb-yellow-star) 0%, var(--yb-amber-coin) 55%, var(--yb-orange-flame) 100%);
+      color: var(--yb-navy-ink);
+      box-shadow: 0 3px 0 var(--yb-orange-shadow), inset 0 2px 0 rgba(255,255,255,0.75);
+    }
+    .yb-btn-green {
+      background: linear-gradient(180deg, var(--yb-green-play) 0%, #3CB330 100%);
+      color: var(--yb-white-cloud);
+      box-shadow: 0 4px 0 var(--yb-green-shadow), inset 0 2px 0 rgba(255,255,255,0.55);
+      text-shadow: 1.5px 1.5px 0 var(--yb-navy-ink);
+    }
+    .yb-btn-red {
+      background: linear-gradient(180deg, var(--yb-red-coral) 0%, #D9321A 100%);
+      color: var(--yb-white-cloud);
+      box-shadow: 0 3px 0 var(--yb-red-shadow), inset 0 2px 0 rgba(255,255,255,0.45);
+    }
+
+    .yb-currency-pill {
+      background: var(--yb-navy-ink);
+      border: var(--yb-border-med);
+      border-radius: 999px;
+      padding: 3px 8px 3px 5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 116px;
+      justify-content: space-between;
+      box-shadow: inset 0 2px 5px rgba(0,0,0,0.65);
+    }
+    .yb-curr-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid var(--yb-navy-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 900;
+    }
+    .yb-curr-badge.coin {
+      background: radial-gradient(circle at 30% 30%, var(--yb-yellow-star), var(--yb-orange-flame));
+      color: var(--yb-navy-ink);
+    }
+    .yb-curr-badge.gem {
+      background: radial-gradient(circle at 30% 30%, var(--yb-ice-surface), var(--yb-cyan-plasma));
+      color: var(--yb-navy-ink);
+    }
+    .yb-curr-plus {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--yb-green-play);
+      border: 2px solid var(--yb-navy-ink);
+      color: var(--yb-navy-ink);
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    /* 3-Column Hub Grid */
+    .yb-hub-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: clamp(255px, 26vw, 315px) 1fr clamp(255px, 26vw, 315px);
+      gap: 10px;
+      min-height: 0;
+    }
+
+    .yb-panel {
+      background: linear-gradient(180deg, var(--yb-blue-primary) 0%, var(--yb-navy-panel) 100%);
+      border: var(--yb-border-thick);
+      border-radius: var(--yb-radius-lg);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 6px 0 var(--yb-navy-ink), inset 0 2.5px 0 rgba(245, 247, 255, 0.45);
+      overflow-y: auto;
+    }
+
+    .yb-panel-header {
+      text-align: center;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* Left Column: 3 Hero Cards + Dedicated Robot Workshop Drawer */
+    .yb-hero-card {
+      position: relative;
+      border: 3px solid var(--yb-navy-ink);
+      border-radius: var(--yb-radius-md);
+      padding: 7px 9px;
+      cursor: pointer;
+      transition: transform 0.14s;
+    }
+    .yb-hero-card.blue {
+      background: linear-gradient(135deg, var(--yb-cyan-plasma) 0%, var(--yb-blue-primary) 65%, var(--yb-navy-panel) 100%);
+      box-shadow: 0 4px 0 var(--yb-navy-ink), inset 0 2px 0 rgba(255,255,255,0.55);
+    }
+    .yb-hero-card.red {
+      background: linear-gradient(135deg, var(--yb-orange-flame) 0%, var(--yb-red-coral) 65%, #8E0000 100%);
+      box-shadow: 0 4px 0 var(--yb-navy-ink), inset 0 2px 0 rgba(255,255,255,0.55);
+    }
+    .yb-hero-card.purple {
+      background: linear-gradient(135deg, var(--yb-purple-prisma) 0%, #6D28D9 65%, var(--yb-navy-ink) 100%);
+      box-shadow: 0 4px 0 var(--yb-navy-ink), inset 0 2px 0 rgba(255,255,255,0.55);
+    }
+    .yb-hero-card.selected {
+      outline: 4px solid var(--yb-yellow-star);
+    }
+    .yb-hero-img-wrap {
+      position: relative;
+      height: 76px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid var(--yb-navy-ink);
+      background: var(--yb-navy-ink);
+    }
+    .yb-hero-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .yb-hero-badge-pill {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      background: var(--yb-navy-ink);
+      border: 1.5px solid var(--yb-yellow-star);
+      color: var(--yb-yellow-star);
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .yb-hero-selected-tag {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      background: var(--yb-green-play);
+      border: 1.5px solid var(--yb-navy-ink);
+      color: var(--yb-navy-ink);
+      font-size: 10px;
+      font-weight: 900;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    /* Dedicated Robot Workshop Panel (Fixes Conflated Bottom Box!) */
+    .yb-workshop-card {
+      background: linear-gradient(180deg, var(--yb-navy-panel) 0%, var(--yb-navy-ink) 100%);
+      border: 3px solid var(--yb-yellow-star);
+      border-radius: var(--yb-radius-md);
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 5px 0 var(--yb-navy-ink);
+    }
+    .yb-workshop-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 900;
+      color: var(--yb-yellow-star);
+    }
+    .yb-stat-row {
+      display: grid;
+      grid-template-columns: 52px 1fr 34px;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 900;
+    }
+    .yb-seg-track {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 3px;
+      background: #081221;
+      padding: 3px;
+      border-radius: 7px;
+      border: 2px solid #000;
+    }
+    .yb-seg {
+      height: 9px;
+      border-radius: 2px;
+      background: var(--yb-navy-panel);
+    }
+    .yb-seg.cyan { background: var(--yb-cyan-plasma); box-shadow: 0 0 5px var(--yb-cyan-plasma); }
+    .yb-seg.orange { background: var(--yb-orange-flame); box-shadow: 0 0 5px var(--yb-orange-flame); }
+    .yb-seg.green { background: var(--yb-green-play); box-shadow: 0 0 5px var(--yb-green-play); }
+
+    /* Center Column: Tournament Map Redesign */
+    .yb-tournaments-panel {
+      background:
+        linear-gradient(180deg, rgba(21,159,232,0.88) 0%, rgba(234,245,255,0.92) 55%, rgba(255,200,87,0.92) 100%),
+        url('assets/sprites/tournament_map_bg.png') center/cover no-repeat;
+    }
+    .yb-tour-card {
+      background: var(--yb-ice-surface);
+      border: 3.5px solid var(--yb-navy-ink);
+      border-radius: 18px;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--yb-navy-ink);
+      box-shadow: 0 5px 0 var(--yb-navy-panel), inset 0 2px 0 #FFFFFF;
+    }
+    .yb-tour-card.active-chapter {
+      background: linear-gradient(180deg, #FFFFFF 0%, #D1FAE5 100%);
+      border-color: var(--yb-navy-ink);
+      box-shadow: 0 5px 0 var(--yb-green-shadow), 0 0 0 3.5px var(--yb-yellow-star);
+    }
+    .yb-tour-card.locked-chapter {
+      background: linear-gradient(180deg, #CBD5E1 0%, #94A3B8 100%);
+      opacity: 0.92;
+    }
+    .yb-tour-icon-box {
+      width: 78px;
+      height: 58px;
+      border-radius: 14px;
+      border: 2.5px solid var(--yb-navy-ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--yb-white-cloud);
+      flex-shrink: 0;
+    }
+    .yb-tour-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 3px;
+    }
+    .yb-mini-tag {
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 8px;
+      border: 1.5px solid var(--yb-navy-ink);
+    }
+
+    /* Right Column: Toy Store with Complete Price Buttons & Non-Overlapping Parental Badge */
+    .yb-shop-panel {
+      padding: 0;
+      overflow: hidden;
+    }
+    .yb-shop-awning {
+      height: 48px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--yb-red-coral) 0px,
+        var(--yb-red-coral) 26px,
+        var(--yb-yellow-star) 26px,
+        var(--yb-yellow-star) 52px,
+        var(--yb-purple-prisma) 52px,
+        var(--yb-purple-prisma) 78px
+      );
+      border-bottom: 3.5px solid var(--yb-navy-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .yb-shop-content {
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      overflow-y: auto;
+    }
+    .yb-shop-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .yb-store-card {
+      position: relative;
+      border: 2.5px solid var(--yb-navy-ink);
+      border-radius: 14px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 4px 0 var(--yb-navy-ink), inset 0 2px 0 rgba(255,255,255,0.55);
+    }
+    .yb-store-card.amber { background: linear-gradient(180deg, var(--yb-ice-surface) 0%, var(--yb-amber-coin) 100%); }
+    .yb-store-card.cyan { background: linear-gradient(180deg, var(--yb-ice-surface) 0%, var(--yb-cyan-plasma) 100%); }
+    .yb-store-card.purple { background: linear-gradient(180deg, #F3E8FF 0%, var(--yb-purple-prisma) 100%); }
+
+    .yb-store-stat-pill {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      background: var(--yb-navy-ink);
+      color: var(--yb-yellow-star);
+      font-size: 9.5px;
+      font-weight: 900;
+      padding: 1px 5px;
+      border-radius: 6px;
+    }
+
+    .yb-shop-footer-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    /* ==================== SCREEN 6: REDESIGNED RING BATTLE HUD PROTOTYPE ==================== */
+    #screen-battle {
+      background: radial-gradient(circle at 50% 35%, #11233D 0%, #060D1A 100%);
+      padding: 6px 10px;
+      gap: 6px;
+    }
+
+    .yb-battle-top-hud {
+      height: 66px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      z-index: 25;
+    }
+
+    .yb-fighter-pod {
+      background: rgba(17, 35, 61, 0.92);
+      border: 3px solid var(--yb-navy-ink);
+      border-radius: 16px;
+      padding: 5px 10px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      box-shadow: 0 4px 0 #050B14;
+    }
+    .yb-fighter-pod.player { border-color: var(--yb-cyan-plasma); }
+    .yb-fighter-pod.rival { border-color: var(--yb-red-coral); }
+
+    .yb-hp-track {
+      width: 100%;
+      height: 19px;
+      background: var(--yb-navy-ink);
+      border: 2.5px solid #000;
+      border-radius: 9px;
+      position: relative;
+      overflow: hidden;
+    }
+    .yb-hp-fill-player {
+      width: 82%;
+      height: 100%;
+      background: linear-gradient(90deg, #3CB330, var(--yb-green-play));
+    }
+    .yb-hp-fill-rival {
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--yb-orange-flame), var(--yb-red-coral));
+    }
+    .yb-hp-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      text-shadow: 1px 1px 0 #000;
+    }
+
+    .yb-broadcast-scoreboard {
+      background: linear-gradient(180deg, var(--yb-navy-panel) 0%, var(--yb-navy-ink) 100%);
+      border: 3px solid var(--yb-yellow-star);
+      border-radius: 16px;
+      padding: 4px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 4px 0 #050B14;
+    }
+
+    .yb-ring-stage {
+      flex: 1;
+      position: relative;
+      border: 4px solid var(--yb-navy-ink);
+      border-radius: 20px;
+      overflow: hidden;
+      background: #081226;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .yb-slim-camera-bar {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(17, 35, 61, 0.92);
+      border: 2px solid var(--yb-cyan-plasma);
+      border-radius: 999px;
+      padding: 3px 8px;
+      display: flex;
+      gap: 5px;
+      z-index: 30;
+    }
+
+    .yb-battle-bottom-controls {
+      position: absolute;
+      bottom: 10px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      z-index: 30;
+      pointer-events: auto;
+    }
+
+    .yb-marble-card-3d {
+      width: 64px;
+      height: 76px;
+      background: linear-gradient(180deg, var(--yb-blue-primary) 0%, var(--yb-navy-panel) 100%);
+      border: 3px solid var(--yb-navy-ink);
+      border-radius: 14px;
+      padding: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      position: relative;
+      box-shadow: 0 4px 0 var(--yb-navy-ink), inset 0 2px 0 rgba(255,255,255,0.5);
+    }
+    .yb-marble-card-3d.selected {
+      outline: 3.5px solid var(--yb-yellow-star);
+      transform: translateY(-5px);
+      background: linear-gradient(180deg, var(--yb-cyan-plasma) 0%, var(--yb-blue-primary) 100%);
+    }
+    .yb-marble-card-3d img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+    }
+
+    .yb-super-orb-3d {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, var(--yb-yellow-star) 0%, var(--yb-orange-flame) 55%, var(--yb-red-coral) 100%);
+      border: 4px solid var(--yb-yellow-star);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 0 22px var(--yb-orange-flame), 0 5px 0 var(--yb-red-shadow);
+    }
+
+    /* ==================== SCREEN 7-10: PAUSE, VICTORY, DEFEAT & SETTINGS MODAL CARDS ==================== */
+    #screen-modals {
+      background: radial-gradient(circle at 50% 25%, var(--yb-navy-panel) 0%, var(--yb-navy-ink) 100%);
+      padding: 14px;
+      overflow-y: auto;
+    }
+    .modals-showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      max-width: 1180px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .yb-modal-preview-card {
+      background: linear-gradient(180deg, var(--yb-blue-primary) 0%, var(--yb-navy-panel) 100%);
+      border: 4px solid var(--yb-navy-ink);
+      border-radius: 22px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 8px 0 var(--yb-navy-ink), inset 0 3px 0 rgba(255,255,255,0.55);
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP INTERACTIVE PROPOSAL SWITCHER FOR USER APPROVAL -->
+  <div class="proposal-inspector-bar">
+    <div style="display:flex; align-items:center; gap:8px;">
+      <span style="background:var(--yb-green-play); color:var(--yb-navy-ink); padding:2px 8px; border-radius:6px;">PHASE 1–3 VISUAL PROPOSAL</span>
+      <span>Yıldız Bilyeler: Toy-Mecha Design System v5.0 (Orijinal Kodlar Korundu)</span>
+    </div>
+    <div class="proposal-tabs">
+      <button class="proto-tab active" onclick="switchProtoTab('hub', this)">1. Ana Menü &amp; 3 Sütunlu Hub (Karakter + Atölye + Turnuva + Mağaza)</button>
+      <button class="proto-tab" onclick="switchProtoTab('battle', this)">2. Yenilenmiş Ring Savaş Arayüzü (Battle HUD &amp; 3D Hakem)</button>
+      <button class="proto-tab" onclick="switchProtoTab('modals', this)">3. Duraklatma, Zafer, Yenilgi &amp; Ayarlar Ekranları</button>
+    </div>
+  </div>
+
+  <div class="prototype-viewport">
+    <!-- ==================== TAB 1: MAIN HUB, CHARACTERS, WORKSHOP, TOURNAMENT & STORE ==================== -->
+    <div id="screen-hub" class="proto-screen active">
+      <header class="yb-top-header">
+        <div class="yb-header-group">
+          <button class="yb-btn yb-btn-purple">📖 <span>Hikaye</span></button>
+          <h1 class="yb-title-3d" style="font-size:21px;">🌟 YILDIZ BİLYELER: BÜYÜK TURNUVA</h1>
+          <button class="yb-btn yb-btn-cyan">🌐 TR</button>
+          <button class="yb-btn yb-btn-cyan">🔊</button>
+          <button class="yb-btn yb-btn-cyan" onclick="switchProtoTab('modals', document.querySelectorAll('.proto-tab')[2])">⚙️ Ayarlar</button>
+        </div>
+
+        <div class="yb-header-group">
+          <div class="yb-currency-pill">
+            <div class="yb-curr-badge coin">★</div>
+            <span style="font-weight:900; font-size:16px;">2,450</span>
+            <button class="yb-curr-plus">+</button>
+          </div>
+          <div class="yb-currency-pill">
+            <div class="yb-curr-badge gem">💎</div>
+            <span style="font-weight:900; font-size:16px;">120</span>
+            <button class="yb-curr-plus">+</button>
+          </div>
+          <button class="yb-btn yb-btn-gold">🎁 HEDİYELER</button>
+        </div>
+      </header>
+
+      <main class="yb-hub-grid">
+        <!-- LEFT COLUMN: CHARACTER SELECTION + DEDICATED ROBOT WORKSHOP -->
+        <section class="yb-panel">
+          <h2 class="yb-panel-header yb-title-3d">🤖 KAHRAMANLAR</h2>
+
+          <!-- Hero 1: Mavi Fırtına -->
+          <div class="yb-hero-card blue selected">
+            <div class="yb-hero-img-wrap">
+              <img src="assets/sprites/hero_card_blue.png" alt="Mavi Fırtına" />
+              <span class="yb-hero-badge-pill">⭐ Sv. 2</span>
+              <span class="yb-hero-selected-tag">✔ SEÇİLİ</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:5px;">
+              <div>
+                <div class="yb-title-3d" style="font-size:15.5px;">Mavi Fırtına (Can)</div>
+                <div style="font-size:10.5px; color:var(--yb-ice-surface); font-weight:800;">Göbek Çekirdeği: Mavi Plazma • 160 HP</div>
+              </div>
+              <span style="background:var(--yb-navy-ink); border:1.5px solid var(--yb-yellow-star); color:var(--yb-yellow-star); font-size:10.5px; font-weight:900; padding:2px 7px; border-radius:8px;">🔥+🦿 Kuşanıldı</span>
+            </div>
+          </div>
+
+          <!-- Hero 2: Ateş Yumruk -->
+          <div class="yb-hero-card red">
+            <div class="yb-hero-img-wrap">
+              <img src="assets/sprites/hero_card_red.png" alt="Ateş Yumruk" />
+              <span class="yb-hero-badge-pill">🔥 Sv. 1</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:5px;">
+              <div>
+                <div class="yb-title-3d" style="font-size:15.5px;">Ateş Yumruk (Efe)</div>
+                <div style="font-size:10.5px; color:var(--yb-ice-surface); font-weight:800;">Göbek Çekirdeği: Magma Alevi • 160 HP</div>
+              </div>
+              <button class="yb-btn yb-btn-gold" style="padding:2px 8px; font-size:11px;">Seç</button>
+            </div>
+          </div>
+
+          <!-- Hero 3: Prizma (Now uses actual hero_card_prisma.png!) -->
+          <div class="yb-hero-card purple">
+            <div class="yb-hero-img-wrap">
+              <img src="assets/sprites/hero_card_prisma.png" alt="Prizma Mecha" />
+              <span class="yb-hero-badge-pill">💎 5. Bölüm Ödülü</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:5px;">
+              <div>
+                <div class="yb-title-3d" style="font-size:15.5px;">Prizma (Kuantum)</div>
+                <div style="font-size:10.5px; color:var(--yb-ice-surface); font-weight:800;">3'lü Prizmatik Küre Atışı • 185 HP</div>
+              </div>
+              <button class="yb-btn yb-btn-gold" style="padding:2px 8px; font-size:11px;">★ 500 Aç</button>
+            </div>
+          </div>
+
+          <!-- DEDICATED ROBOT WORKSHOP UPGRADE BOX -->
+          <div class="yb-workshop-card">
+            <div class="yb-workshop-title">
+              <span>🛠️ ROBOT ATÖLYESİ (Mavi Fırtına)</span>
+              <span style="color:var(--yb-green-play);">Sv. 2 ➔ Sv. 3</span>
+            </div>
+            <div class="yb-stat-row">
+              <span>⚡ Hız</span>
+              <div class="yb-seg-track">
+                <div class="yb-seg cyan"></div><div class="yb-seg cyan"></div><div class="yb-seg cyan"></div><div class="yb-seg cyan"></div><div class="yb-seg cyan"></div><div class="yb-seg"></div>
+              </div>
+              <span style="color:var(--yb-cyan-plasma);">9/12</span>
+            </div>
+            <div class="yb-stat-row">
+              <span>💥 Güç</span>
+              <div class="yb-seg-track">
+                <div class="yb-seg orange"></div><div class="yb-seg orange"></div><div class="yb-seg orange"></div><div class="yb-seg orange"></div><div class="yb-seg"></div><div class="yb-seg"></div>
+              </div>
+              <span style="color:var(--yb-orange-flame);">8/12</span>
+            </div>
+            <div class="yb-stat-row">
+              <span>🛡️ Zırh</span>
+              <div class="yb-seg-track">
+                <div class="yb-seg green"></div><div class="yb-seg green"></div><div class="yb-seg green"></div><div class="yb-seg green"></div><div class="yb-seg"></div><div class="yb-seg"></div>
+              </div>
+              <span style="color:var(--yb-green-play);">160</span>
+            </div>
+            <button class="yb-btn yb-btn-green" style="width:100%; justify-content:space-between; padding:7px 12px;">
+              <span>⬆️ ROBOTU YÜKSELT (+20 HP &amp; +6 Güç)</span>
+              <span style="background:var(--yb-navy-ink); color:var(--yb-yellow-star); padding:2px 8px; border-radius:8px;">★ 500</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- CENTER COLUMN: TOURNAMENTS MAP -->
+        <section class="yb-panel yb-tournaments-panel">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h2 class="yb-panel-header yb-title-3d">🏆 TURNUVALAR (10 RİNG • 30 RAUND)</h2>
+            <span style="background:var(--yb-navy-ink); border:2px solid var(--yb-yellow-star); color:var(--yb-yellow-star); font-size:11.5px; font-weight:900; padding:3px 10px; border-radius:999px;">İlerleme: Bölüm 2 / 10</span>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:9px; overflow-y:auto; padding-right:4px;">
+            <!-- Chapter 1: Completed -->
+            <div class="yb-tour-card">
+              <div class="yb-tour-icon-box" style="background:#8D5524; border-color:var(--yb-blue-primary);">
+                <span style="font-size:24px;">🥊</span>
+                <span style="font-size:9px; font-weight:900; background:rgba(0,0,0,0.55); padding:1px 5px; border-radius:4px;">RAUND 1-3</span>
+              </div>
+              <div style="flex:1;">
+                <div style="font-size:15px; font-weight:900; color:var(--yb-navy-ink);">1. BÖLÜM: Ahşap Oda Ringi (Eğitim)</div>
+                <div class="yb-tour-tags">
+                  <span class="yb-mini-tag" style="background:#DBEAFE; color:var(--yb-navy-ink);">🤖 MK-1 Eğitim Botu (100 HP)</span>
+                  <span class="yb-mini-tag" style="background:#FEF3C7; color:#92400E;">🎁 Ateş Namlusu Açıldı</span>
+                </div>
+              </div>
+              <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px;">
+                <span style="background:#D1FAE5; border:2px solid var(--yb-green-shadow); color:var(--yb-green-shadow); font-size:11px; font-weight:900; padding:2px 8px; border-radius:8px;">⭐⭐⭐ TAMAMLANDI</span>
+                <button class="yb-btn yb-btn-cyan" style="padding:4px 12px; font-size:12px;" onclick="switchProtoTab('battle', document.querySelectorAll('.proto-tab')[1])">Tekrar Oyna</button>
+              </div>
+            </div>
+
+            <!-- Chapter 2: Active Current Chapter -->
+            <div class="yb-tour-card active-chapter">
+              <div class="yb-tour-icon-box" style="background:#2E7D32; border-color:var(--yb-yellow-star);">
+                <span style="font-size:24px;">🏜️</span>
+                <span style="font-size:9px; font-weight:900; background:rgba(0,0,0,0.55); padding:1px 5px; border-radius:4px;">RAUND 4-6</span>
+              </div>
+              <div style="flex:1;">
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <span style="background:var(--yb-orange-flame); color:var(--yb-navy-ink); font-size:10px; font-weight:900; padding:1px 6px; border-radius:6px;">AKTİF TURNUVA</span>
+                  <span style="font-size:15.5px; font-weight:900; color:var(--yb-navy-ink);">2. BÖLÜM: Kum Fırtınası Ringi</span>
+                </div>
+                <div class="yb-tour-tags">
+                  <span class="yb-mini-tag" style="background:#FEE2E2; color:#991B1B;">🤖 Rakip: MK-2 Kum Golemi (135 HP)</span>
+                  <span class="yb-mini-tag" style="background:#FEF3C7; color:#92400E;">🎁 Ödül: +200 ★ &amp; Zırhlı Ayak</span>
+                </div>
+              </div>
+              <button class="yb-btn yb-btn-green" style="font-size:15px; padding:10px 18px;" onclick="switchProtoTab('battle', document.querySelectorAll('.proto-tab')[1])">
+                🥊 RİNGE ÇIK
+              </button>
+            </div>
+
+            <!-- Chapter 3: Locked -->
+            <div class="yb-tour-card locked-chapter">
+              <div class="yb-tour-icon-box" style="background:#546E7A;">
+                <span style="font-size:24px;">⚙️</span>
+                <span style="font-size:9px; font-weight:900; background:rgba(0,0,0,0.55); padding:1px 5px; border-radius:4px;">RAUND 7-9</span>
+              </div>
+              <div style="flex:1;">
+                <div style="font-size:15px; font-weight:900; color:var(--yb-navy-ink);">3. BÖLÜM: Çelik Dişli Atölye Ringi</div>
+                <div class="yb-tour-tags">
+                  <span class="yb-mini-tag" style="background:#E2E8F0;">🤖 Rakip: MK-3 Çelik Titan (165 HP)</span>
+                  <span class="yb-mini-tag" style="background:#E2E8F0;">🎁 Çelik Delici Bilye Seti</span>
+                </div>
+              </div>
+              <div style="background:var(--yb-navy-panel); color:var(--yb-white-cloud); border:2px solid var(--yb-navy-ink); border-radius:12px; padding:6px 10px; font-size:12px; font-weight:900;">
+                🔒 +250 ★
+              </div>
+            </div>
+
+            <!-- Chapter 5 Milestone Preview -->
+            <div class="yb-tour-card locked-chapter" style="border-color:var(--yb-purple-prisma);">
+              <div class="yb-tour-icon-box" style="background:#4A148C;">
+                <span style="font-size:24px;">🌋</span>
+                <span style="font-size:9px; font-weight:900; background:rgba(0,0,0,0.55); padding:1px 5px; border-radius:4px;">RAUND 13-15</span>
+              </div>
+              <div style="flex:1;">
+                <div style="font-size:15px; font-weight:900; color:var(--yb-navy-ink);">5. BÖLÜM: Kamp Ateşi Volkan Ringi</div>
+                <div class="yb-tour-tags">
+                  <span class="yb-mini-tag" style="background:#F3E8FF; color:#6B21A8;">💎 BÜYÜK ÖDÜL: PRİZMA MECHA KAHRAMANI!</span>
+                </div>
+              </div>
+              <div style="background:var(--yb-purple-prisma); color:var(--yb-white-cloud); border:2px solid var(--yb-navy-ink); border-radius:12px; padding:6px 10px; font-size:12px; font-weight:900;">
+                🔒 +400 ★
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- RIGHT COLUMN: TOY STORE WITH CLEAR PRICE BUTTONS & DOCKED PARENTAL GATE -->
+        <section class="yb-panel yb-shop-panel">
+          <div class="yb-shop-awning">
+            <h2 class="yb-panel-header yb-title-3d">🎪 OYUNCAK MAĞAZASI</h2>
+          </div>
+
+          <div class="yb-shop-content">
+            <div style="text-align:center; font-size:13px; font-weight:900; color:var(--yb-yellow-star); text-shadow:1px 1px 0 var(--yb-navy-ink);">
+              ⚙️ ÖZEL ROBOT PARÇALARI
+            </div>
+            <div class="yb-shop-grid">
+              <!-- Part 1: Now has explicit Title, Stat Bonus Pill, and ★ 150 Buy Button! -->
+              <div class="yb-store-card amber">
+                <span class="yb-store-stat-pill">+10💥 Güç</span>
+                <img src="assets/sprites/shop_flame_nozzle.png" alt="Ateş Namlusu" style="width:100%; height:58px; object-fit:contain;" />
+                <div style="font-size:11.5px; font-weight:900; color:var(--yb-navy-ink);">Ateş Namlusu</div>
+                <button class="yb-btn yb-btn-gold" style="width:100%; padding:4px; font-size:12.5px;">★ 150</button>
+              </div>
+
+              <!-- Part 2: Now has explicit Title, Stat Bonus Pill, and ★ 150 Buy Button! -->
+              <div class="yb-store-card cyan">
+                <span class="yb-store-stat-pill">+25🛡️ Zırh</span>
+                <img src="assets/sprites/shop_armored_boot.png" alt="Zırhlı Ayak" style="width:100%; height:58px; object-fit:contain;" />
+                <div style="font-size:11.5px; font-weight:900; color:var(--yb-navy-ink);">Zırhlı Ayak</div>
+                <button class="yb-btn yb-btn-gold" style="width:100%; padding:4px; font-size:12.5px;">★ 150</button>
+              </div>
+            </div>
+
+            <div style="text-align:center; font-size:13px; font-weight:900; color:var(--yb-yellow-star); text-shadow:1px 1px 0 var(--yb-navy-ink); margin-top:2px;">
+              🔮 GÖBEK ÇEKİRDEĞİ BİLYELERİ
+            </div>
+            <div class="yb-shop-grid">
+              <div class="yb-store-card purple">
+                <span class="yb-store-stat-pill">+12💥 Alev</span>
+                <img src="assets/sprites/shop_marble_pouch1.png" alt="Alev Küresi" style="width:100%; height:54px; object-fit:contain;" />
+                <div style="font-size:11.5px; font-weight:900; color:var(--yb-navy-ink);">Yıldız Alev Seti</div>
+                <button class="yb-btn yb-btn-gold" style="width:100%; padding:4px; font-size:12.5px;">★ 500</button>
+              </div>
+
+              <div class="yb-store-card purple">
+                <span class="yb-store-stat-pill">+15💥 Prizma</span>
+                <img src="assets/sprites/shop_marble_pouch2.png" alt="Prizma Küresi" style="width:100%; height:54px; object-fit:contain;" />
+                <div style="font-size:11.5px; font-weight:900; color:var(--yb-navy-ink);">Gökkuşağı Seti</div>
+                <button class="yb-btn yb-btn-gold" style="width:100%; padding:4px; font-size:12.5px;">★ 500</button>
+              </div>
+            </div>
+
+            <!-- Non-overlapping Footer Row: Gold Chest/No-Ads + Parental Gate Circle side by side! -->
+            <div class="yb-shop-footer-row">
+              <div style="flex:1; background:linear-gradient(135deg, var(--yb-purple-prisma), var(--yb-cyan-plasma)); border:2.5px solid var(--yb-navy-ink); border-radius:14px; padding:6px 8px; display:flex; align-items:center; gap:8px; cursor:pointer; box-shadow:0 4px 0 var(--yb-navy-ink);">
+                <img src="assets/sprites/shop_gold_chest.png" alt="Sandık" style="width:42px; height:38px; object-fit:contain;" />
+                <div>
+                  <div style="font-size:11.5px; font-weight:900; text-shadow:1px 1px 0 var(--yb-navy-ink);">Altın Sandık &amp;</div>
+                  <span style="background:var(--yb-red-coral); border:1.5px solid var(--yb-navy-ink); padding:1px 7px; border-radius:6px; font-size:10.5px; font-weight:900;">REKLAMSIZ</span>
+                </div>
+              </div>
+
+              <button class="yb-btn yb-btn-red" style="width:62px; height:58px; border-radius:16px; flex-direction:column; padding:4px; gap:2px; flex-shrink:0;" title="COPPA Ebeveyn Kapısı">
+                <span style="font-size:16px;">🔒</span>
+                <span style="font-size:8.5px; line-height:1.05; text-align:center;">EBEVEYN<br/>KAPISI</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ==================== TAB 2: REDESIGNED RING BATTLE INTERFACE (PHASE 3 RING UI PROTOTYPE) ==================== -->
+    <div id="screen-battle" class="proto-screen">
+      <!-- CAMERA-INDEPENDENT PERIMETER TOP HUD -->
+      <div class="yb-battle-top-hud">
+        <!-- Left Player Fighter Pod -->
+        <div class="yb-fighter-pod player">
+          <img src="assets/sprites/pilot_blue_avatar.png" alt="Can" style="width:48px; height:48px; border-radius:12px; border:2.5px solid var(--yb-cyan-plasma); object-fit:cover;" />
+          <div style="flex:1;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
+              <span style="font-size:13px; font-weight:900; color:var(--yb-cyan-plasma);">Mavi Fırtına (Can)</span>
+              <span style="font-size:12px;">🟢⚪ <strong style="color:var(--yb-yellow-star);">1</strong></span>
+            </div>
+            <div class="yb-hp-track">
+              <div class="yb-hp-fill-player"></div>
+              <div class="yb-hp-text">HP 132 / 160 (+35🛡️)</div>
+            </div>
+            <div style="display:flex; gap:5px; margin-top:3px;">
+              <span style="background:var(--yb-navy-panel); border:1.5px solid var(--yb-green-play); color:var(--yb-green-play); font-size:9.5px; font-weight:900; padding:1px 6px; border-radius:6px;">💥 Güç: %125</span>
+              <span style="background:var(--yb-navy-panel); border:1.5px solid var(--yb-cyan-plasma); color:var(--yb-ice-surface); font-size:9.5px; font-weight:900; padding:1px 6px; border-radius:6px;">⚡ Hız: %100</span>
+              <span id="proto-crowd-pill" style="background:var(--yb-navy-panel); border:1.5px solid var(--yb-yellow-star); color:var(--yb-yellow-star); font-size:9.5px; font-weight:900; padding:1px 6px; border-radius:6px;">😄 Taraftar: Destek!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center Broadcast Scoreboard -->
+        <div class="yb-broadcast-scoreboard">
+          <div style="font-size:13px; font-weight:900; color:var(--yb-yellow-star);">
+            🥊 BÖLÜM 2 • RAUND 2 / 3 <span style="color:var(--yb-cyan-plasma); margin-left:6px;">(1 - 0)</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px; margin-top:2px;">
+            <span style="background:var(--yb-navy-ink); border:1.5px solid var(--yb-blue-primary); padding:1px 8px; border-radius:6px; font-size:12.5px; font-weight:900;">⏱ 38sn</span>
+            <span id="proto-turn-badge" style="color:var(--yb-green-play); font-size:12.5px; font-weight:900;">🎯 SIRA SENDE! (Göbekten Vur)</span>
+          </div>
+        </div>
+
+        <!-- Right Rival Autobot Pod -->
+        <div class="yb-fighter-pod rival">
+          <div style="flex:1; text-align:right;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
+              <span style="font-size:12px;"><strong style="color:var(--yb-red-coral);">0</strong> ⚪⚪</span>
+              <span style="font-size:13px; font-weight:900; color:var(--yb-orange-flame);">MK-2 Kum Golemi</span>
+            </div>
+            <div class="yb-hp-track">
+              <div class="yb-hp-fill-rival"></div>
+              <div class="yb-hp-text">HP 90 / 135</div>
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:5px; margin-top:3px;">
+              <span style="background:var(--yb-navy-panel); border:1.5px solid var(--yb-orange-flame); color:var(--yb-yellow-star); font-size:9.5px; font-weight:900; padding:1px 6px; border-radius:6px;">🤖 Ağır Zırh Kırıcı | Vuruş: -26 HP</span>
+            </div>
+          </div>
+          <img src="assets/sprites/pilot_red_avatar.png" alt="Rival" style="width:48px; height:48px; border-radius:12px; border:2.5px solid var(--yb-red-coral); object-fit:cover;" />
+          <button class="yb-btn yb-btn-red" style="padding:6px 10px;" onclick="switchProtoTab('hub', document.querySelectorAll('.proto-tab')[0])" title="Haritaya Dön">✖</button>
+        </div>
+      </div>
+
+      <!-- CENTER 3D PERSPECTIVE RING STAGE WITH INTERACTIVE REFEREE & CROWD EMOTION TESTERS -->
+      <div class="yb-ring-stage">
+        <div class="yb-slim-camera-bar">
+          <button class="proto-tab" onclick="setProtoRefereeState('START')">🏁 Hakem: Başlangıç</button>
+          <button class="proto-tab" onclick="setProtoRefereeState('PAUSE')">🏁 Hakem: Mola (T)</button>
+          <button class="proto-tab" onclick="setProtoRefereeState('WIN')">🏁 Hakem: Maç Sonu</button>
+          <button class="proto-tab active" onclick="setProtoRefereeState('HIDE')">🎮 3D Ring (Oynanış)</button>
+          <button class="proto-tab" onclick="cycleProtoCrowdMood()">😄 Taraftar Duygusu Değiştir</button>
+        </div>
+
+        <canvas id="proto-ring-canvas" width="1100" height="480" style="width:100%; height:100%; display:block;"></canvas>
+
+        <!-- CAMERA-INDEPENDENT PERIMETER BOTTOM CONTROLS -->
+        <div class="yb-battle-bottom-controls">
+          <!-- Left: 4-Way D-Pad + Dodge & Guard Cards -->
+          <div style="display:flex; align-items:flex-end; gap:8px;">
+            <div style="width:94px; height:94px; border-radius:50%; background:radial-gradient(circle, rgba(36,212,207,0.28), rgba(21,159,232,0.52)); border:3px solid var(--yb-cyan-plasma); position:relative; display:flex; align-items:center; justify-content:center; box-shadow:0 0 14px rgba(36,212,207,0.4);">
+              <span style="position:absolute; top:4px; font-weight:900;">▲</span>
+              <span style="position:absolute; bottom:4px; font-weight:900;">▼</span>
+              <span style="position:absolute; left:6px; font-weight:900;">◀</span>
+              <span style="position:absolute; right:6px; font-weight:900;">▶</span>
+              <div style="width:32px; height:32px; border-radius:50%; background:var(--yb-cyan-plasma); border:2px solid #FFF; display:flex; align-items:center; justify-content:center;">🕹️</div>
+            </div>
+
+            <button class="yb-btn yb-btn-green" style="flex-direction:column; padding:8px 12px; gap:2px;">
+              <span style="font-size:20px;">💨</span>
+              <span style="font-size:11.5px;">ZIPLA / KAÇ</span>
+              <span style="font-size:9px; color:var(--yb-yellow-star);">%100 Sıyrıl</span>
+            </button>
+
+            <button class="yb-btn yb-btn-cyan" style="flex-direction:column; padding:8px 12px; gap:2px;">
+              <span style="font-size:20px;">🛡️</span>
+              <span style="font-size:11.5px;">SAVUNMA</span>
+              <span style="font-size:9px; color:var(--yb-yellow-star);">%80 Blok</span>
+            </button>
+          </div>
+
+          <!-- Center: 5-Cell Belly Core Energy Magazine -->
+          <div style="background:var(--yb-navy-ink); border:3px solid var(--yb-cyan-plasma); border-radius:14px; padding:6px 14px; display:flex; align-items:center; gap:8px; box-shadow:0 5px 0 #050B14;">
+            <span style="font-size:20px; color:var(--yb-yellow-star);">⚡</span>
+            <div style="display:flex; gap:5px;">
+              <div style="width:24px; height:18px; border-radius:5px; background:linear-gradient(180deg, var(--yb-yellow-star), var(--yb-orange-flame)); border:2px solid #FFF;"></div>
+              <div style="width:24px; height:18px; border-radius:5px; background:linear-gradient(180deg, var(--yb-yellow-star), var(--yb-orange-flame)); border:2px solid #FFF;"></div>
+              <div style="width:24px; height:18px; border-radius:5px; background:linear-gradient(180deg, var(--yb-yellow-star), var(--yb-orange-flame)); border:2px solid #FFF;"></div>
+              <div style="width:24px; height:18px; border-radius:5px; background:linear-gradient(180deg, var(--yb-yellow-star), var(--yb-orange-flame)); border:2px solid #FFF;"></div>
+              <div style="width:24px; height:18px; border-radius:5px; background:var(--yb-navy-panel); border:2px solid #000;"></div>
+            </div>
+          </div>
+
+          <!-- Right: 3 Direct Belly-Core Marble Cards (Using actual 3D button sprites!) + Super Shot -->
+          <div style="display:flex; align-items:flex-end; gap:10px;">
+            <div style="display:flex; gap:7px;">
+              <div class="yb-marble-card-3d">
+                <span style="position:absolute; top:-6px; right:-5px; background:var(--yb-yellow-star); color:var(--yb-navy-ink); border:2px solid var(--yb-navy-ink); border-radius:50%; width:22px; height:22px; font-size:10.5px; font-weight:900; display:flex; align-items:center; justify-content:center;">2⚡</span>
+                <img src="assets/sprites/btn_heavy_3d.png" alt="Ağır" />
+                <span style="font-size:11px; font-weight:900;">Ağır (-45)</span>
+              </div>
+
+              <div class="yb-marble-card-3d selected">
+                <span style="position:absolute; top:-6px; right:-5px; background:var(--yb-yellow-star); color:var(--yb-navy-ink); border:2px solid var(--yb-navy-ink); border-radius:50%; width:22px; height:22px; font-size:10.5px; font-weight:900; display:flex; align-items:center; justify-content:center;">1⚡</span>
+                <img src="assets/sprites/btn_fast_3d.png" alt="Hızlı" />
+                <span style="font-size:11px; font-weight:900;">Hızlı (-30)</span>
+              </div>
+
+              <div class="yb-marble-card-3d">
+                <span style="position:absolute; top:-6px; right:-5px; background:var(--yb-yellow-star); color:var(--yb-navy-ink); border:2px solid var(--yb-navy-ink); border-radius:50%; width:22px; height:22px; font-size:10.5px; font-weight:900; display:flex; align-items:center; justify-content:center;">1⚡</span>
+                <img src="assets/sprites/btn_curve_3d.png" alt="Falso" />
+                <span style="font-size:11px; font-weight:900;">Falso (-35)</span>
+              </div>
+            </div>
+
+            <div class="yb-super-orb-3d">
+              <img src="assets/sprites/btn_super_3d.png" alt="Özel Vuruş" style="width:42px; height:42px; object-fit:contain;" />
+              <span class="yb-title-3d" style="font-size:11.5px; line-height:1.05;">ÖZEL VURUŞ</span>
+              <span style="font-size:10px; color:var(--yb-navy-ink); font-weight:900; background:var(--yb-yellow-star); padding:0 5px; border-radius:6px; margin-top:2px;">-95 HP</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: PAUSE, VICTORY, DEFEAT & SETTINGS SCREENS ==================== -->
+    <div id="screen-modals" class="proto-screen">
+      <div class="modals-showcase-grid">
+        <!-- 7. Referee Pause Menu Card -->
+        <div class="yb-modal-preview-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3 class="yb-title-3d" style="font-size:19px;">🏁 7. HAKEM MOLASI (DURAKLATMA MENÜSÜ)</h3>
+            <span style="background:var(--yb-yellow-star); color:var(--yb-navy-ink); font-size:11px; font-weight:900; padding:2px 8px; border-radius:8px;">YENİ EKRAN</span>
+          </div>
+          <p style="font-size:12.5px; color:var(--yb-ice-surface); font-weight:800;">
+            Hakem Robotu ringin ortasında "T" mola işareti yaparken açılan hızlı kontrol kartı:
+          </p>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <button class="yb-btn yb-btn-green">▶️ MAÇA DEVAM ET (ZİL)</button>
+            <button class="yb-btn yb-btn-cyan">🔄 RAUNDU YENİDEN BAŞLAT</button>
+            <button class="yb-btn yb-btn-gold">📘 HASAR TABLOSU &amp; KURALLAR</button>
+            <button class="yb-btn yb-btn-red" onclick="switchProtoTab('hub', document.querySelectorAll('.proto-tab')[0])">🏠 TURNUVA HARİTASINA DÖN</button>
+          </div>
+        </div>
+
+        <!-- 8. Victory Screen Card -->
+        <div class="yb-modal-preview-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3 class="yb-title-3d" style="font-size:19px;">🏆 8. ZAFER &amp; KALICI ROBOT ÖZELLİĞİ EKRANI</h3>
+            <span style="font-size:20px;">⭐⭐⭐</span>
+          </div>
+          <div style="background:var(--yb-navy-ink); border:2px solid var(--yb-cyan-plasma); border-radius:12px; padding:8px; display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:12px; font-weight:800;">
+            <div>🥊 Kazanılan Raund: <strong style="color:var(--yb-green-play);">2 - 0</strong></div>
+            <div>💥 Toplam Hasar: <strong style="color:var(--yb-yellow-star);">270 HP</strong></div>
+            <div>🛡️ Başarılı Kaçış/Blok: <strong style="color:var(--yb-cyan-plasma);">4 Kez</strong></div>
+            <div>🪙 Bölüm Ödülü: <strong style="color:var(--yb-amber-coin);">+200 ★</strong></div>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px;">
+            <button class="yb-btn yb-btn-cyan" style="flex-direction:column; padding:6px;"><span>🔥 Plazma Namlu</span><span style="font-size:10px; color:var(--yb-yellow-star);">+15 Hasar</span></button>
+            <button class="yb-btn yb-btn-cyan" style="flex-direction:column; padding:6px;"><span>🛡️ Titanyum Zırh</span><span style="font-size:10px; color:var(--yb-yellow-star);">+35 Maks HP</span></button>
+            <button class="yb-btn yb-btn-cyan" style="flex-direction:column; padding:6px;"><span>💨 Turbo Jet</span><span style="font-size:10px; color:var(--yb-yellow-star);">+%25 Şarj</span></button>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="yb-btn yb-btn-gold" style="flex:1;">🎬 2x Altın (+400 ★)</button>
+            <button class="yb-btn yb-btn-green" style="flex:1;">Sonraki Bölüme Geç ➡</button>
+          </div>
+        </div>
+
+        <!-- 9. Defeat / Try Again Screen Card -->
+        <div class="yb-modal-preview-card" style="background:linear-gradient(180deg, var(--yb-navy-panel) 0%, var(--yb-navy-ink) 100%); border-color:var(--yb-red-coral);">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3 class="yb-title-3d" style="font-size:19px; color:var(--yb-yellow-star);">💪 9. DOSTÇA RÖVANŞ / YENİLGİ EKRANI</h3>
+            <span style="background:var(--yb-red-coral); color:#FFF; font-size:11px; font-weight:900; padding:2px 8px; border-radius:8px;">YENİ EKRAN</span>
+          </div>
+          <p style="font-size:12.5px; color:var(--yb-ice-surface); font-weight:800;">
+            Çocuk dostu pozitif geri bildirim: Taraftarlar seni desteklemeye devam ediyor! Teselli altını alıp robotunu atölyede güçlendir veya hemen rövanşa çık!
+          </p>
+          <div style="background:rgba(255,255,255,0.08); border:2px dashed var(--yb-amber-coin); border-radius:12px; padding:8px; text-align:center; font-size:13px; font-weight:900; color:var(--yb-amber-coin);">
+            🎁 Antrenman Teselli Ödülü: +50 ★ Yıldız Altını Kazanıldı!
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="yb-btn yb-btn-gold" style="flex:1;" onclick="switchProtoTab('hub', document.querySelectorAll('.proto-tab')[0])">🛠️ Atölyede Güçlen</button>
+            <button class="yb-btn yb-btn-green" style="flex:1;" onclick="switchProtoTab('battle', document.querySelectorAll('.proto-tab')[1])">🔄 Hemen Rövanş Oyna!</button>
+          </div>
+        </div>
+
+        <!-- 10. Settings & COPPA Parental Gate Screen Card -->
+        <div class="yb-modal-preview-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3 class="yb-title-3d" style="font-size:19px;">⚙️ 10. AYARLAR &amp; COPPA EBEVEYN KAPISI</h3>
+            <span style="background:var(--yb-cyan-plasma); color:var(--yb-navy-ink); font-size:11px; font-weight:900; padding:2px 8px; border-radius:8px;">YENİ EKRAN</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <button class="yb-btn yb-btn-cyan">🔊 Ses Efektleri: AÇIK</button>
+            <button class="yb-btn yb-btn-cyan">🗣️ Sesli Anlatıcı: AÇIK</button>
+            <button class="yb-btn yb-btn-cyan">🌐 Dil: Türkçe (TR)</button>
+            <button class="yb-btn yb-btn-purple">🔒 Ebeveyn Doğrulaması (7×6=42)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let protoRefState = 'START'; // 'START' | 'PAUSE' | 'WIN' | 'HIDE'
+    let protoMoodIdx = 0;
+    const protoMoods = ['SUPPORT', 'ANGRY', 'SULKING', 'SAD'];
+
+    function switchProtoTab(tabKey, btnEl) {
+      document.querySelectorAll('.proto-screen').forEach((s) => s.classList.remove('active'));
+      document.querySelectorAll('. proposal-tabs .proto-tab, .proposal-inspector-bar .proto-tab').forEach((b) => b.classList.remove('active'));
+      const target = document.getElementById('screen-' + tabKey);
+      if (target) target.classList.add('active');
+      if (btnEl) btnEl.classList.add('active');
+      if (tabKey === 'battle') drawProtoRingCanvas();
+    }
+
+    function setProtoRefereeState(st) {
+      protoRefState = st;
+      const badge = document.getElementById('proto-turn-badge');
+      if (badge) {
+        if (st === 'START') badge.textContent = '🏁 HAKEM ÇAĞRISI: ROBOTLAR ORTAYA!';
+        else if (st === 'PAUSE') badge.textContent = '🏁 HAKEM MOLASI: OYUN DURAKLATILDI!';
+        else if (st === 'WIN') badge.textContent = '🏁 HAKEM KARARI: RAUND KAZANANI SENİN ROBOTUN!';
+        else badge.textContent = '🎯 SIRA SENDE! (Göbekten Vur)';
+      }
+      drawProtoRingCanvas();
+    }
+
+    function cycleProtoCrowdMood() {
+      protoMoodIdx = (protoMoodIdx + 1) % protoMoods.length;
+      const m = protoMoods[protoMoodIdx];
+      const pill = document.getElementById('proto-crowd-pill');
+      const labels = {
+        SUPPORT: '😄 Taraftar: Destek!',
+        ANGRY: '😡 Taraftar: Kızgın!',
+        SULKING: '😒 Taraftar: Küstü!',
+        SAD: '😢 Taraftar: Üzgün!'
+      };
+      if (pill) pill.textContent = labels[m];
+      drawProtoRingCanvas();
+    }
+
+    function drawProtoRingCanvas() {
+      const c = document.getElementById('proto-ring-canvas');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      const m = protoMoods[protoMoodIdx];
+
+      // 1. Cyber-Stadium Dome Sky
+      const sky = ctx.createLinearGradient(0, 0, 0, 480);
+      sky.addColorStop(0, '#071226');
+      sky.addColorStop(0.5, '#11233D');
+      sky.addColorStop(1, '#091526');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, 1100, 480);
+
+      // 2. Emotional Spectators Grandstand Preview
+      for (let row = 0; row < 2; row++) {
+        const ry = 72 + row * 34;
+        ctx.fillStyle = row === 0 ? '#11233D' : '#203D60';
+        ctx.fillRect(50, ry, 1000, 26);
+        for (let i = 0; i < 24; i++) {
+          const fx = 75 + i * 41;
+          const fy = ry + (m === 'SAD' ? 4 : (m === 'SUPPORT' ? -3 : 0));
+          ctx.fillStyle = m === 'ANGRY' ? '#FF573D' : (m === 'SAD' ? '#159FE8' : (m === 'SULKING' ? '#64748B' : '#24D4CF'));
+          ctx.beginPath();
+          ctx.roundRect(fx - 7, fy, 14, 15, 4);
+          ctx.fill();
+          ctx.fillStyle = '#FFE0B2';
+          ctx.beginPath();
+          ctx.arc(fx, fy - 6, 5.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Dynamic Crowd Emotion Banner
+      const bannerTexts = {
+        SUPPORT: '😄 TARAFTARLAR COŞUYOR: "BRAVO! HARİKA VURUŞ! ★"',
+        ANGRY: '😡 TARAFTARLAR KIZGIN: "SAVUNMA YAP VE KARŞILIK VER!"',
+        SULKING: '😒 TARAFTARLAR KÜSTÜ: "KOLLARINI KAVUŞTURDULAR, HADİ OYNA!"',
+        SAD: '😢 TARAFTARLAR ÜZGÜN: "GÖZYAŞLARI AKIYOR, PES ETME!"'
+      };
+      ctx.fillStyle = m === 'ANGRY' ? '#FF573D' : (m === 'SAD' ? '#159FE8' : (m === 'SULKING' ? '#203D60' : '#FFD43B'));
+      ctx.strokeStyle = '#11233D';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(330, 44, 440, 24, 8);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = m === 'SUPPORT' ? '#11233D' : '#F5F7FF';
+      ctx.font = '900 12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(bannerTexts[m], 550, 60);
+
+      // 3. 3D Perspective Ring Mat & Always-Visible 4-Sided Laser Ropes
+      ctx.fillStyle = '#203D60';
+      ctx.strokeStyle = '#24D4CF';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(170, 210);
+      ctx.lineTo(930, 210);
+      ctx.lineTo(990, 365);
+      ctx.lineTo(110, 365);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Center Divider Line
+      ctx.strokeStyle = '#FFD43B';
+      ctx.setLineDash([10, 6]);
+      ctx.beginPath();
+      ctx.moveTo(550, 210);
+      ctx.lineTo(550, 365);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // 4-Sided Laser Ropes
+      for (let r = 1; r <= 3; r++) {
+        const yTop = 210 - r * 22;
+        const yBot = 365 - r * 24;
+        ctx.strokeStyle = '#FFD43B';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(170, yTop);
+        ctx.lineTo(930, yTop);
+        ctx.lineTo(990, yBot);
+        ctx.lineTo(110, yBot);
+        ctx.closePath();
+        ctx.stroke();
+      }
+
+      // 4. Left Player Mecha & Right Rival Mecha
+      drawProtoMecha(ctx, 270, 300, '#159FE8', '#24D4CF', 'MAVİ FIRTINA');
+      drawProtoMecha(ctx, 830, 300, '#FF573D', '#FF9C38', 'MK-2 GOLEM');
+
+      // Clean Direct Target Lock on Rival
+      ctx.strokeStyle = '#24D4CF';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(830, 265, 36, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = '#11233D';
+      ctx.beginPath();
+      ctx.roundRect(775, 205, 110, 22, 6);
+      ctx.fill();
+      ctx.fillStyle = '#FFD43B';
+      ctx.font = '900 11px sans-serif';
+      ctx.fillText('🎯 VURUŞ: -30 HP', 830, 220);
+
+      // 5. Full-Sized 3D Black & White Striped Referee Mecha Robot in Center of Ring!
+      if (protoRefState !== 'HIDE') {
+        ctx.save();
+        ctx.translate(550, 285);
+        // Referee Torso with Black & White Stripes
+        ctx.fillStyle = '#F5F7FF';
+        ctx.strokeStyle = '#11233D';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.roundRect(-34, -44, 68, 54, 16);
+        ctx.fill();
+        ctx.save();
+        ctx.clip();
+        ctx.fillStyle = '#11233D';
+        for (let sx = -28; sx <= 28; sx += 14) {
+          ctx.fillRect(sx - 3.5, -46, 7, 58);
+        }
+        ctx.restore();
+        ctx.stroke();
+
+        // Golden Whistle Belly Core
+        ctx.fillStyle = '#FFD43B';
+        ctx.beginPath();
+        ctx.arc(0, -14, 15, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Red Bowtie & Referee Helmet
+        ctx.fillStyle = '#FF573D';
+        ctx.fillRect(-10, -44, 20, 7);
+        ctx.fillStyle = '#F5F7FF';
+        ctx.beginPath();
+        ctx.arc(0, -60, 21, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#63D957';
+        ctx.fillRect(-13, -64, 26, 7);
+
+        // Referee Banner
+        const refMsgs = {
+          START: '🏁 HAKEM: RAUND BAŞLIYOR! ORTADA TOKALAŞIN! (🔔 DONG!)',
+          PAUSE: '🏁 HAKEM MOLASI (T İŞARETİ): OYUN DURAKLATILDI!',
+          WIN: '🏁 HAKEM KARARI: KAZANAN SOL KÖŞE — MAVİ FIRTINA! 🏆'
+        };
+        ctx.fillStyle = '#11233D';
+        ctx.strokeStyle = '#FFD43B';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.roundRect(-190, -112, 380, 26, 9);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#FFD43B';
+        ctx.font = '900 11.5px sans-serif';
+        ctx.fillText(refMsgs[protoRefState], 0, -95);
+        ctx.restore();
+      }
+    }
+
+    function drawProtoMecha(ctx, x, y, mainColor, coreColor, label) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.fillStyle = 'rgba(0,0,0,0.45)';
+      ctx.beginPath();
+      ctx.ellipse(0, 28, 46, 13, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = mainColor;
+      ctx.strokeStyle = '#11233D';
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.roundRect(-32, -44, 64, 52, 16);
+      ctx.fill();
+      ctx.stroke();
+
+      // Belly Core
+      ctx.fillStyle = coreColor;
+      ctx.beginPath();
+      ctx.arc(0, -16, 15, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Helmet
+      ctx.fillStyle = mainColor;
+      ctx.beginPath();
+      ctx.arc(0, -60, 20, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#FFD43B';
+      ctx.fillRect(-12, -64, 24, 7);
+
+      ctx.fillStyle = '#F5F7FF';
+      ctx.font = '900 11px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(label, 0, 42);
+      ctx.restore();
+    }
+
+    window.addEventListener('DOMContentLoaded', drawProtoRingCanvas);
+  </script>
+</body>
+</html>
